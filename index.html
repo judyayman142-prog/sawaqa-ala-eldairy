@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="WyS1r6Sxm5fRcYq8kuXKeVJwZcpDKu3FXmQ1WtK_gm4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سواقة علي الدائري 3D | v7.4</title>
+<title>سواقة علي الدائري 3D | v7.5</title>
 <meta name="description" content="العب سواقة على الدائري، لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك، اهرب من الزحمة والشرطة، وطوّر عربيتك على الطريق.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b1524">
 <meta property="og:type" content="website">
-<meta property="og:title" content="سواقة علي الدائري 3D | v7.4">
+<meta property="og:title" content="سواقة علي الدائري 3D | v7.5">
 <meta property="og:description" content="لعبة قيادة سيارات ثلاثية الأبعاد مجانية بالعربية. اختار عربيتك وابدأ التحدي.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -193,6 +193,36 @@ body.online #trainingTag::after{content:""}
 :root[data-theme="light"] #selectedCarUpgrade>span{color:#536d82}
 :root[data-theme="light"] #showUpgradeBtn{background:linear-gradient(135deg,#fff,#e2f0f8);color:#173850;border-color:#adc8dc}
 #languageSelect{font:inherit;font-weight:800;border:1px solid #ffffff44;border-radius:10px;padding:8px 10px;background:#102234;color:inherit;max-width:145px}.languagePick{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:800}#settingsPanel .languagePick{padding:9px 12px;border-radius:13px;background:#ffffff14}
+:root[data-theme="light"] #onlinePanel{background:radial-gradient(ellipse at 12% 0,#d9efff,transparent 45%),linear-gradient(160deg,#fff,#eaf2f8);color:#15283a}
+:root[data-theme="light"] #onlinePanel h2,:root[data-theme="light"] #negotiationPanel h2,:root[data-theme="light"] #radioPanel h2{background:linear-gradient(135deg,#fff,#e4f0fa);color:#15283a;border:1px solid #c3d5e4}
+:root[data-theme="light"] #onlinePanel p,:root[data-theme="light"] #onlineStatus,:root[data-theme="light"] #negotiationPanel p,:root[data-theme="light"] #radioPanel p,:root[data-theme="light"] #stationCard span{color:#425d72}
+:root[data-theme="light"] #onlinePanel #roomCodeBox{background:#eaf2f8;border-color:#b9cddd}
+:root[data-theme="light"] #onlinePanel #roomCode{color:#8b5a00}
+:root[data-theme="light"] #onlinePanel input,:root[data-theme="light"] #joinRoomInput{background:#fff;color:#15283a;border:1px solid #9bb6cb}
+:root[data-theme="light"] #negotiationPanel{background:radial-gradient(ellipse at 15% 5%,#d9efff,#eef5fb 72%);color:#15283a}
+:root[data-theme="light"] #radioPanel{background:radial-gradient(ellipse at 15% 5%,#d9efff,#eef5fb 72%);color:#15283a}
+:root[data-theme="light"] #stationCard,:root[data-theme="light"] #localMusicBox{background:linear-gradient(145deg,#fff,#eaf2f8);color:#15283a;border-color:#b9d0e1}
+:root[data-theme="light"] #radioControls button,:root[data-theme="light"] #localMusicControls button,:root[data-theme="light"] #negotiationPanel button{background:linear-gradient(135deg,#fff,#e4f0fa);color:#18314a;border:1px solid #a9c5dc}
+:root[data-theme="light"] #languageSelect{background:#fff;color:#15283a;border-color:#b9cddd}
+:root[data-theme="light"] #offerBanner{background:linear-gradient(100deg,#fff4cb,#ffe4a5);color:#633f00;border-color:#e8c76d}
+:root[data-theme="dark"] #offerBanner{background:linear-gradient(100deg,#583c1c,#342914);color:#ffe0a0;border-color:#ab812e}
+#offerBanner{width:min(100%,460px);box-sizing:border-box;padding:10px 12px;border-radius:13px;border:1px solid #d7b859;font-weight:800;font-size:.82rem;text-align:center}
+
+#onlineComms{display:none;position:absolute;z-index:8;right:8px;bottom:48px;width:min(52%,205px);max-height:42%;box-sizing:border-box;flex-direction:column;gap:5px;padding:8px;border:1px solid #70a6c7;border-radius:14px;background:linear-gradient(145deg,#102a40ee,#0b1727ee);color:#f5faff;box-shadow:0 5px 18px #0008;direction:rtl;font-size:.72rem}body.online #onlineComms{display:flex}#onlineChatLog{display:flex;flex-direction:column;gap:3px;max-height:70px;overflow:auto;text-align:right;user-select:text}#onlineChatLog div{padding:3px 6px;border-radius:8px;background:#ffffff18;overflow-wrap:anywhere}#onlineComms .chatRow{display:flex;gap:4px}#onlineChatInput{min-width:0;width:60%;padding:6px;border-radius:8px;border:1px solid #7899ad;background:#fff;color:#142538;font:inherit;user-select:text}#chatSendBtn,#voiceChatBtn{padding:6px 8px;border-radius:8px;background:#1d7897;color:#fff;font-weight:800}#voiceStatus{font-size:.62rem;color:#c3d6e6}#remoteVoice{display:none}#stationHint{left:auto;right:10px;transform:none;max-width:80%;white-space:normal;text-align:right;background:linear-gradient(100deg,#176b45ee,#10402eee);border-color:#83e0a677}#wheel{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#wheel.dragging{cursor:grabbing;filter:brightness(1.16)}:root[data-theme=light] #onlineComms{background:linear-gradient(145deg,#fff,#e6f1f8);color:#15283a;border-color:#9bb6cb}:root[data-theme=light] #onlineChatLog div{background:#e4eff7}:root[data-theme=light] #voiceStatus{color:#536d82}:root[data-theme=light] #onlineChatInput{background:#fff;color:#15283a}
+#playerNameInput{width:120px;max-width:42vw;box-sizing:border-box;padding:7px 9px;border:1px solid #86a2b7;border-radius:9px;background:#fff;color:#14283a;font:inherit;user-select:text}
+:root[data-theme="light"] #playerNameInput{background:#fff;color:#15283a;border-color:#b9cddd}
+#showroomPanel.open,#settingsPanel.open,#onlinePanel,#radioPanel,#negotiationPanel{backdrop-filter:blur(14px)}
+#showroomPanel.open,#settingsPanel.open{box-shadow:inset 0 0 0 1px #ffffff18}
+#showroomPanel.open #cars .cb{min-height:98px}
+#offerBanner{box-shadow:0 5px 18px #0003}
+:root[data-theme="dark"] #showroomPanel.open,:root[data-theme="dark"] #settingsPanel.open{background:radial-gradient(ellipse at 12% 0,#1d4263 0,transparent 45%),radial-gradient(ellipse at 95% 100%,#5a2640 0,transparent 38%),linear-gradient(160deg,#071421,#11283e);color:#f3f8ff}
+:root[data-theme="dark"] #showroomPanel.open h2,:root[data-theme="dark"] #settingsPanel.open h2,:root[data-theme="dark"] #onlinePanel h2{background:linear-gradient(120deg,#183956,#102237);color:#f5faff}
+:root[data-theme="light"] #showroomPanel.open,:root[data-theme="light"] #settingsPanel.open{background:radial-gradient(ellipse at 12% 0,#d8efff 0,transparent 45%),radial-gradient(ellipse at 95% 100%,#ffe1d5 0,transparent 38%),linear-gradient(160deg,#fff,#eaf2f8);color:#15283a}
+:root[data-theme="light"] #showroomPanel.open h2,:root[data-theme="light"] #settingsPanel.open h2{background:linear-gradient(120deg,#e0f0fb,#fff);color:#15283a}
+:root[data-theme="light"] #showroomPanel.open #cars .cb,:root[data-theme="light"] #settingsPanel.open #opts .og{background:linear-gradient(155deg,#fff,#edf5fa);color:#15283a;border-color:#c3d5e4}
+:root[data-theme="light"] #showroomPanel.open #cars .cb small{color:#536d82}
+:root[data-theme="light"] #wheel{border-color:#466174;background:radial-gradient(circle,#dce8ef 0 15%,transparent 16%),conic-gradient(from 25deg,#c0d2de 0 8%,#607a8d 8% 12%,#c0d2de 12% 18%,transparent 18% 32%,#c0d2de 32% 38%,#607a8d 38% 42%,#c0d2de 42% 58%,transparent 58% 68%,#c0d2de 68% 74%,#607a8d 74% 78%,#c0d2de 78% 100%);box-shadow:0 6px 16px #526d8133,inset 0 0 0 3px #7890a0}
+
 </style>
 </head>
 <body>
@@ -205,7 +235,7 @@ body.online #trainingTag::after{content:""}
    <div><small>أعلى نتيجة</small><span id="bs">0</span></div>
   </div>
   <div id="wrap">
-   <canvas id="cv"></canvas><canvas id="hc"></canvas><span id="versionTag">v7.4</span><span id="trainingTag">🎯 تدريب · بلا فلوس</span><div id="onlinePanel" role="dialog" aria-modal="true"><h2>🌐 العب مع صاحبك</h2><p id="onlineDesc">أنشئ غرفة وشارك كودها مع صاحبك، أو ادخل كوده.</p><button id="createRoomBtn">إنشاء غرفة</button><div id="roomCodeBox" hidden>كود الغرفة <strong id="roomCode">------</strong><button id="copyRoomBtn">نسخ الكود</button></div><div id="joinRoomBox"><input id="joinRoomInput" inputmode="numeric" maxlength="6" placeholder="اكتب كود الغرفة" aria-label="كود الغرفة"><button id="joinRoomBtn">دخول الغرفة</button></div><small id="onlineStatus">الاتصال يحتاج إنترنت عند اللاعبين.</small><button id="onlineClose">إغلاق</button></div><button id="settingsBtn">⚙️ الإعدادات</button><div id="settingsPanel"><h2>الإعدادات</h2><div><button id="rainToggle">🌧 المطر</button><button id="repairNow">🛠 إصلاح وتعبئة</button><button id="themeToggle" type="button">🌗 المظهر: داكن</button><label class="languagePick">🌐 <span id="languageLabel">اللغة</span> <select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option></select></label></div><button id="settingsClose">إغلاق</button></div><div id="negotiationPanel" role="dialog" aria-modal="true"><h2>🚗 خبطة مع عربية</h2><p id="negotiationMessage">اتفق مع السواق أو اهرب.</p><div><button id="negotiateBtn">🕊️ صلح مجانًا</button><button id="payDealBtn">🪙 ادفع</button><button id="fleeBtn">🏃 اهرب</button></div></div><div id="showroomPanel"><h2>🚘 معرض العربيات</h2><p id="showroomDesc">اختار عربية أو اشتريها بالعملات، وبعدها ابدأ اللعب.</p><div id="showroomWalletBox">🪙 رصيدك <strong id="showroomWallet">0</strong></div><div id="selectedCarUpgrade"><span>عربيتك المختارة</span><strong id="selectedCarName"></strong><button id="showUpgradeBtn" aria-expanded="false">⚙️ ترقيات العربية</button><div id="upgradeInfo"></div></div><div id="cars"></div><small id="sm">العربيات المقفولة بتتشترى بالعملات 🪙</small><button id="showroomClose">رجوع</button></div><div class="stationHint" id="stationHint">اضغط فرامل للتزود بالوقود والإصلاح</div><div id="radioPanel" role="dialog" aria-modal="true"><h2>📻 راديو العربية</h2><button id="radioClose">إغلاق</button><p id="radioDesc">بث مباشر لإذاعة القرآن الكريم الرسمية من القاهرة، متاح في القاهرة والجيزة.</p><div id="stationCard"><b id="detectedCity">إذاعة القرآن الكريم · القاهرة الكبرى</b><span>اختيار المنطقة لتوضيح موقع اللعب فقط؛ الإذاعة واحدة في القاهرة والجيزة.</span></div><div id="radioControls"><button id="locateCity">📍 حدّد موقعي</button><button id="cairoCity">القاهرة</button><button id="gizaCity">الجيزة</button></div><audio id="radioAudio" controls preload="none" crossorigin="anonymous"></audio><button id="musicPlay">▶️ تشغيل البث</button><div id="localMusicBox"><b>🎵 أغاني من جهازك</b><label id="musicPicker">اختار ملفات صوت<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple></label><select id="trackSelect" aria-label="أغانيك" disabled><option>اختار أغاني من جهازك</option></select><div id="localMusicControls"><button id="musicPrev">⏮ السابق</button><button id="localMusicPlay">▶️ تشغيل الأغاني</button><button id="musicNext">التالي ⏭</button></div></div><small id="radioStatus">اضغط تشغيل للبث، أو اختار أغاني من جهازك.</small></div>
+   <canvas id="cv"></canvas><canvas id="hc"></canvas><span id="versionTag">v7.5</span><span id="trainingTag">🎯 تدريب · بلا فلوس</span><div id="onlinePanel" role="dialog" aria-modal="true"><h2>🌐 العب مع صاحبك</h2><p id="onlineDesc">أنشئ غرفة وشارك كودها مع صاحبك، أو ادخل كوده.</p><button id="createRoomBtn">إنشاء غرفة</button><div id="roomCodeBox" hidden>كود الغرفة <strong id="roomCode">------</strong><button id="copyRoomBtn">نسخ الكود</button></div><div id="joinRoomBox"><input id="joinRoomInput" inputmode="numeric" maxlength="6" placeholder="اكتب كود الغرفة" aria-label="كود الغرفة"><button id="joinRoomBtn">دخول الغرفة</button></div><small id="onlineStatus">الاتصال يحتاج إنترنت عند اللاعبين.</small><button id="onlineClose">إغلاق</button></div><div id="onlineComms"><div id="onlineChatHead">💬 شات مع صاحبك</div><div id="onlineChatLog" aria-live="polite"></div><div class="chatRow"><input id="onlineChatInput" maxlength="180" placeholder="اكتب رسالة"><button id="chatSendBtn">إرسال</button></div><button id="voiceChatBtn">🎙️ تفعيل الصوت</button><small id="voiceStatus">لا يعمل الميكروفون إلا بعد الضغط والسماح به.</small><audio id="remoteVoice" autoplay></audio></div><button id="settingsBtn">⚙️ الإعدادات</button><div id="settingsPanel"><h2>الإعدادات</h2><div><button id="rainToggle">🌧 المطر</button><button id="repairNow">🛠 إصلاح وتعبئة</button><button id="themeToggle" type="button">🌗 المظهر: داكن</button><label class="languagePick"><span id="playerLabel">اسم اللاعب على هذا الجهاز</span><input id="playerNameInput" maxlength="18" autocomplete="nickname" placeholder="اسم اللاعب"></label><label class="languagePick">🌐 <span id="languageLabel">اللغة</span> <select id="languageSelect"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option></select></label></div><button id="settingsClose">إغلاق</button></div><div id="negotiationPanel" role="dialog" aria-modal="true"><h2>🚗 خبطة مع عربية</h2><p id="negotiationMessage">اتفق مع السواق أو اهرب.</p><div><button id="negotiateBtn">🕊️ صلح مجانًا</button><button id="payDealBtn">🪙 ادفع</button><button id="fleeBtn">🏃 اهرب</button></div></div><div id="showroomPanel"><h2>🚘 معرض العربيات</h2><p id="showroomDesc">اختار عربية أو اشتريها بالعملات، وبعدها ابدأ اللعب.</p><div id="showroomWalletBox">🪙 رصيدك <strong id="showroomWallet">0</strong></div><div id="offerBanner">🎉 عروض: خصم عملات على عربيات مختارة</div><div id="selectedCarUpgrade"><span>عربيتك المختارة</span><strong id="selectedCarName"></strong><button id="showUpgradeBtn" aria-expanded="false">⚙️ ترقيات العربية</button><div id="upgradeInfo"></div></div><div id="cars"></div><small id="sm">العربيات المقفولة بتتشترى بالعملات 🪙</small><button id="showroomClose">رجوع</button></div><div class="stationHint" id="stationHint">اضغط فرامل للتزود بالوقود والإصلاح</div><div id="radioPanel" role="dialog" aria-modal="true"><h2>📻 راديو العربية</h2><button id="radioClose">إغلاق</button><p id="radioDesc">بث مباشر لإذاعة القرآن الكريم الرسمية من القاهرة، متاح في القاهرة والجيزة.</p><div id="stationCard"><b id="detectedCity">إذاعة القرآن الكريم · القاهرة الكبرى</b><span>اختيار المنطقة لتوضيح موقع اللعب فقط؛ الإذاعة واحدة في القاهرة والجيزة.</span></div><div id="radioControls"><button id="locateCity">📍 حدّد موقعي</button><button id="cairoCity">القاهرة</button><button id="gizaCity">الجيزة</button></div><audio id="radioAudio" controls preload="none" crossorigin="anonymous"></audio><button id="musicPlay">▶️ تشغيل البث</button><div id="localMusicBox"><b>🎵 أغاني من جهازك</b><label id="musicPicker">اختار ملفات صوت<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple></label><select id="trackSelect" aria-label="أغانيك" disabled><option>اختار أغاني من جهازك</option></select><div id="localMusicControls"><button id="musicPrev">⏮ السابق</button><button id="localMusicPlay">▶️ تشغيل الأغاني</button><button id="musicNext">التالي ⏭</button></div></div><small id="radioStatus">اضغط تشغيل للبث، أو اختار أغاني من جهازك.</small></div>
    <button class="tl" id="pz" aria-label="إيقاف">⏸</button>
    <button class="tl" id="mu" aria-label="الصوت">🔊</button><button class="tl" id="cm" aria-label="الكاميرا">🎥</button><button class="tl" id="tn" aria-label="نهار وليل">🌗</button><button class="tl tr" id="hn" aria-label="كلاكس">📣</button><button class="tl tr" id="sL" aria-label="إشارة شمال">⬅️</button><button class="tl tr" id="sR" aria-label="إشارة يمين">➡️</button><button class="tl tr" id="hz" aria-label="انتظار">⚠️</button><button class="tl tr" id="hd" aria-label="كشافات">💡</button><button class="tl" id="radioBtn" aria-label="راديو">🎵</button>
    <div id="ov">
@@ -239,7 +269,13 @@ const CARS=[
 {n:'ميكروباص',d:'تقيل',k:'hiace',c:'#1f5fbf',p:120,pw:2.6,vm:41,m:2000,g:.8,br:7,cn:1.3},
 {n:'هيونداي فيرنا',d:'متوازنة',k:'verna',c:'#c9ced6',p:200,pw:3.3,vm:46,m:1150,g:1.05,br:9,cn:.9},
 {n:'تويوتا كورولا',d:'ثابتة',k:'corolla',c:'#f4f1ea',p:350,pw:3.9,vm:52,m:1350,g:1.15,br:10,cn:1},
-{n:'مرسيدس',d:'سريعة',k:'merc',c:'#1a1a1a',p:600,pw:5,vm:62,m:1700,g:1.25,br:11,cn:1.2}];
+{n:'مرسيدس',d:'سريعة',k:'merc',c:'#1a1a1a',p:600,pw:5,vm:62,m:1700,g:1.25,br:11,cn:1.2},
+{n:'جيب شيروكي',d:'دفع رباعي',k:'suv',c:'#527b58',p:520,offer:390,pw:4.3,vm:54,m:2050,g:1.18,br:10.5,cn:1.1},
+{n:'نيسان بيك أب',d:'تحميل قوي',k:'pickup',c:'#ba3d30',p:560,offer:420,pw:4.5,vm:50,m:2200,g:1.05,br:9.8,cn:1.15},
+{n:'كوبيه رياضية',d:'رياضية',k:'sport',c:'#ed6a23',p:620,offer:460,pw:5.5,vm:68,m:1450,g:1.4,br:12,cn:1.25},
+{n:'تاكسي أبيض',d:'عرض خاص',k:'taxi',c:'#e6ae13',p:180,offer:125,pw:3,vm:44,m:1120,g:1.05,br:9,cn:.95},
+{n:'توك توك أخضر',d:'عرض خاص',k:'tuk',c:'#2fa875',p:110,offer:75,pw:1.8,vm:31,m:470,g:1.3,br:7,cn:.6}
+];
 const TY=[
 {k:'corolla',wt:.2,v:[12,24],c:['#f4f1ea','#c9ced6','#1b1b1b','#7a7f87','#8c1d18'],m:1300},
 {k:'verna',wt:.15,v:[12,23],c:['#f4f1ea','#c9ced6','#2f6fdb','#7a7f87'],m:1150},
@@ -250,13 +286,13 @@ const TY=[
 {k:'truck',wt:.09,v:[8,15],c:['#8a5a2b','#3d5a80','#6b7a3a'],m:6000},
 {k:'tuk',wt:.09,v:[6,10],c:['#2f9e6f','#e0a526','#c0261b'],m:450}];
 let st='ready',paused=false,trainingMode=false,onlineMode=false,sel=0,P,E=[],C=[],U=[],PT=[],TX=[],scroll=0,dist=0,coinsGot=0,bonus=0,best=0,wallet=0,owned=[0],spawnD=0,coinD=0,fuelD=0,last=0,shake=0,flash=0,mute=false,AC,eng,egain,nn=0,wAng=0,wDrag=null,UW=0,pm,pmI=-1;let rain=false,serviceSites=[],nextService=5300,radars=[],nextRadar=900,roadSigns=[],nextRoadSign=650,deliveryGate=null,deliveryDone=false,negotiationOpen=false,pendingNegCost=0,driverPref='free',escapeT=0,fuelEmptyNotified=false,upgrades={speed:0,brake:0,launch:0};
-let onlinePeer=null,onlineConn=null,onlineRole='',onlineRoom='',onlineRemote=null,onlineRemoteMesh=null,onlineRemoteTag=null,onlineRemoteCar=-1,onlineLastSent=0,onlineStarted=false;
+let onlinePeer=null,onlineConn=null,onlineRole='',onlineRoom='',onlineRemote=null,onlineRemoteMesh=null,onlineRemoteTag=null,onlineRemoteCar=-1,onlineLastSent=0,onlineStarted=false;let onlineMicStream=null,onlineVoiceCall=null,onlineVoiceRemoteReady=false,playerName='سواق';
 let stars=0,starT=0,CW=[],CP=[],nextCw=1050,nextCp=1850,chap=0,sig=0,sigT=0,haz=0,HL=0,hornT=0,hornCd=0,bustT=0,msg='',msgT=0,polT=0,sirT=0,sirPh=0,flow=16,holdT=0,lastPh=false,IND=[],BRK=[],HLG=[];
 const keys={l:0,r:0,t:0,b:0,h:0},S={ctl:0,gas:0,tod:2,cam:0,traffic:1};
-try{best=+localStorage.getItem('carBest')||0;wallet=+localStorage.getItem('carCoins')||0;sel=+localStorage.getItem('car3Sel')||0;owned=JSON.parse(localStorage.getItem('car3Own')||'[0]');Object.assign(S,JSON.parse(localStorage.getItem('car3Set')||'{}'));rain=localStorage.getItem('carRain')==='1';upgrades=Object.assign(upgrades,JSON.parse(localStorage.getItem('carUpgrades')||'{}'))}catch(e){}
+try{best=+localStorage.getItem('carBest')||0;wallet=+localStorage.getItem('carCoins')||0;sel=+localStorage.getItem('car3Sel')||0;owned=JSON.parse(localStorage.getItem('car3Own')||'[0]');Object.assign(S,JSON.parse(localStorage.getItem('car3Set')||'{}'));rain=localStorage.getItem('carRain')==='1';upgrades=Object.assign(upgrades,JSON.parse(localStorage.getItem('carUpgrades')||'{}'));playerName=localStorage.getItem('carPlayerName')||'سواق'}catch(e){}
 if(!Array.isArray(owned))owned=[0];
 if(!owned.includes(sel))sel=0;
-const sv=()=>{try{localStorage.setItem('carRain',rain?'1':'0');localStorage.setItem('carUpgrades',JSON.stringify(upgrades));localStorage.setItem('carCoins',wallet);localStorage.setItem('car3Own',JSON.stringify(owned));localStorage.setItem('car3Sel',sel);localStorage.setItem('car3Set',JSON.stringify(S))}catch(e){}};
+const sv=()=>{try{localStorage.setItem('carRain',rain?'1':'0');localStorage.setItem('carUpgrades',JSON.stringify(upgrades));localStorage.setItem('carCoins',wallet);localStorage.setItem('car3Own',JSON.stringify(owned));localStorage.setItem('car3Sel',sel);localStorage.setItem('car3Set',JSON.stringify(S));localStorage.setItem('carPlayerName',playerName)}catch(e){}};
 bsE.textContent=best;cn.textContent=wallet;$('showroomWallet').textContent=wallet;
 function audio(){
   if(AC){AC.resume&&AC.resume();return}
@@ -325,11 +361,11 @@ const STORY=[
 {d:9000,t:'نص الطريق ⛽',m:'الطريق طويل والبنزين بيخلص. دوّر على جراكن البنزين على الطريق وخلّي بالك من الزحمة.'},
 {d:12000,t:'وصلت! 🏥',m:'وصلت مستشفى إسكندرية والدوا وصل في ميعاده. جدك هيبقى كويس بإذن الله 🙏 خدت ٢٠٠ عملة مكافأة، وتقدر تكمّل لعب حر.',end:1}];
 function card(i){const c=STORY[i];$('trainingBtn').style.display='none';$('onlineBtn').style.display='none';$('exitGame').style.display='none';$('mainShowroom').style.display='none';$('mainSettings').style.display='none';paused=true;$('t').textContent=c.t;$('m').textContent=c.m;$('go').textContent='كمّل';cbox.style.display='none';ob.style.display='none';sm.textContent='';ov.classList.remove('hide')}
-function mark(){[...cbox.children].forEach((b,i)=>{const o=owned.includes(i);b.classList.toggle('sel',i===sel);b.classList.toggle('lock',!o);b.lastChild.textContent=o?CARS[i].d:'🪙 '+CARS[i].p});$('selectedCarName').textContent=CARS[sel].n}
+function mark(){[...cbox.children].forEach((b,i)=>{const o=owned.includes(i);b.classList.toggle('sel',i===sel);b.classList.toggle('lock',!o);b.lastChild.textContent=o?CARS[i].d:(CARS[i].offer?'🏷 عرض · 🪙 '+CARS[i].offer+' بدل '+CARS[i].p:'🪙 '+CARS[i].p)});$('selectedCarName').textContent=CARS[sel].n}
 CARS.forEach((c,i)=>{const b=document.createElement('button');b.className='cb';b.innerHTML='<i style="background:'+c.c+'"></i>'+c.n+'<small></small>';b.onclick=()=>{
   if(owned.includes(i)){sel=i;sv();mark();sm.textContent='';return}
-  if(wallet<c.p){sm.textContent='محتاج '+(c.p-wallet)+' عملة كمان عشان تشتري '+c.n;beep(200,.15);return}
-  wallet-=c.p;owned.push(i);sel=i;sv();cn.textContent=wallet;$('showroomWallet').textContent=wallet;mark();beep(900,.1,'sine',.1);sm.textContent='مبروك! اشتريت '+c.n};cbox.appendChild(b)});
+  if(wallet<(c.offer??c.p)){sm.textContent='محتاج '+((c.offer??c.p)-wallet)+' عملة كمان عشان تشتري '+c.n;beep(200,.15);return}
+  wallet-=(c.offer??c.p);owned.push(i);sel=i;sv();cn.textContent=wallet;$('showroomWallet').textContent=wallet;mark();beep(900,.1,'sine',.1);sm.textContent='مبروك! اشتريت '+c.n};cbox.appendChild(b)});
 mark();$('showroomPanel').append(cbox,sm);
 const OPT=[['ctl','التحكم',['أسهم','دريكسيون']],['gas','البنزين',['يدوي','تلقائي']],['tod','الوقت',['نهار','ليل','تلقائي']],['cam','الكاميرا',['منظور تالت','منظور أول']],['traffic','الزحمة',['خفيفة','متوسطة','مدعكة']]];
 OPT.forEach(([key,lab,vals])=>{const r=document.createElement('div');r.className='og';r.innerHTML='<b>'+lab+'</b>';vals.forEach((v,i)=>{const b=document.createElement('button');b.className='ob';b.textContent=v;b.dataset.o=key+i;b.onclick=()=>{S[key]=i;sv();applyOpts()};r.appendChild(b)});ob.appendChild(r)});
@@ -347,18 +383,18 @@ function applyLanguage(){
  const d=LANG[currentLang]||LANG.ar, set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
  document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
  try{localStorage.setItem('carLang',currentLang)}catch(e){}
- set('languageLabel',d.label);
+ set('languageLabel',d.label);set('playerLabel',({ar:'اسم اللاعب على هذا الجهاز',en:'Player name on this device',es:'Nombre en este dispositivo',pt:'Nome neste dispositivo',fr:'Nom sur cet appareil'})[currentLang]);const pn=$('playerNameInput');if(pn&&document.activeElement!==pn)pn.value=playerName;
  const smalls=document.querySelectorAll('.hud small');d.hud.forEach((v,i)=>{if(smalls[i])smalls[i].textContent=v});
  for(const [id,v] of Object.entries({t:d.title,m:d.intro,go:d.go,trainingBtn:d.training,onlineBtn:d.online,exitGame:d.exit,mainShowroom:d.showroom,mainSettings:d.settings,settingsBtn:d.settings,settingsTitle:d.settingsTitle,rainToggle:d.rain,repairNow:d.repair,settingsClose:d.close,showroomTitle:d.showroomTitle,showroomDesc:d.showroomText,showUpgradeBtn:d.upgrade,sm:d.locked,showroomClose:d.back,onlineTitle:d.onlineTitle,onlineDesc:d.onlineText,createRoomBtn:d.create,copyRoomBtn:d.copy,joinRoomBtn:d.join,onlineStatus:d.onlineWait,onlineClose:d.close,radioTitle:d.radioTitle,radioClose:d.close,radioDesc:d.radioText,detectedCity:d.station}))set(id,v);
  const input=$('joinRoomInput');if(input)input.placeholder=d.joinHint;
- const walletBox=$('showroomWalletBox');if(walletBox&&walletBox.firstChild)walletBox.firstChild.nodeValue=d.wallet+' ';
+ const walletBox=$('showroomWalletBox');if(walletBox&&walletBox.firstChild)walletBox.firstChild.nodeValue=d.wallet+' ';set('offerBanner',({ar:'🎉 عروض: خصم عملات على عربيات مختارة',en:'🎉 Offers: coin discounts on selected cars',es:'🎉 Ofertas: descuentos en coches',pt:'🎉 Ofertas: descontos em carros',fr:'🎉 Offres : réductions sur les voitures'})[currentLang]);set('onlineChatHead',({ar:'💬 شات مع صاحبك',en:'💬 Chat with friend',es:'💬 Chat con tu amigo',pt:'💬 Converse com amigo',fr:'💬 Chat avec un ami'})[currentLang]);set('chatSendBtn',({ar:'إرسال',en:'Send',es:'Enviar',pt:'Enviar',fr:'Envoyer'})[currentLang]);const chatInput=$('onlineChatInput');if(chatInput)chatInput.placeholder=({ar:'اكتب رسالة',en:'Type a message',es:'Escribe un mensaje',pt:'Digite uma mensagem',fr:'Écrivez un message'})[currentLang];if(!onlineMicStream)set('voiceChatBtn',({ar:'🎙️ تفعيل الصوت',en:'🎙️ Enable voice',es:'🎙️ Activar voz',pt:'🎙️ Ativar voz',fr:'🎙️ Activer la voix'})[currentLang]);
  const selected=$('selectedCarUpgrade');if(selected&&selected.querySelector('span'))selected.querySelector('span').textContent=d.selected;
  const hSettings=document.querySelector('#settingsPanel h2'),hShow=document.querySelector('#showroomPanel h2'),hOnline=document.querySelector('#onlinePanel h2'),hRadio=document.querySelector('#radioPanel h2');
  if(hSettings)hSettings.textContent=d.settingsTitle;if(hShow)hShow.textContent=d.showroomTitle;if(hOnline)hOnline.textContent=d.onlineTitle;if(hRadio)hRadio.textContent=d.radioTitle;
  const rows=ob.querySelectorAll('.og');d.rows.forEach((row,i)=>{const el=rows[i];if(!el)return;const b=el.querySelector('b');if(b)b.textContent=row[0];el.querySelectorAll('.ob').forEach((btn,j)=>{if(row[1][j])btn.textContent=row[1][j]})});
 }
 $('languageSelect').value=currentLang;
-$('languageSelect').addEventListener('change',e=>{currentLang=e.target.value;applyLanguage();paintTheme();paintRain()});
+$('languageSelect').addEventListener('change',e=>{currentLang=e.target.value;applyLanguage();paintTheme();paintRain()});$('playerNameInput').value=playerName;$('playerNameInput').addEventListener('input',e=>{playerName=e.target.value.replace(/[<>]/g,'').trim().slice(0,18)||'سواق';sv()});
 
 function applyOpts(){
   ob.querySelectorAll('.ob').forEach(b=>{const m=b.dataset.o.match(/^(.+?)(\d)$/);b.classList.toggle('sel',!!m&&S[m[1]]===+m[2])});
@@ -376,7 +412,7 @@ function pause(){
   paused=true;sv();sm.textContent='';$('t').textContent='وقفة';$('m').textContent='العربية مستمرة على سرعة بطيئة. اختار تكمل أو تخرج للقائمة.';$('go').textContent='▶️ كمّل';$('exitGame').style.display='inline-block';
   cbox.style.display='none';ob.style.display='none';ov.classList.remove('hide');
 }
-function exitToMenu(){closeOnlineSession();document.body.classList.remove('playing','training','third-person','online');trainingMode=false;onlineMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.4';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';$('trainingBtn').style.display='';$('onlineBtn').style.display='';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
+function exitToMenu(){closeOnlineSession();document.body.classList.remove('playing','training','third-person','online');trainingMode=false;onlineMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.5';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';$('trainingBtn').style.display='';$('onlineBtn').style.display='';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
 function crash(msg){
   if(st!=='play')return;if(trainingMode){P.hp=100;P.fuel=100;return}
   st='over';paused=false;$('exitGame').style.display='none';shake=14;flash=1;UW=0;sv();
@@ -433,8 +469,8 @@ function update(dt){
   if(Math.abs(alat)>lim)P.vl=clamp(P.vl+Math.sign(alat)*(Math.abs(alat)-lim)*dt*.35,-5,5);
   P.vl-=P.vl*Math.min(1,dt*1.8*gr);
   P.x+=(P.v*Math.sin(P.yaw)+P.vl)*dt;
-  const wall=RH-.35;
-  if(Math.abs(P.x)>wall){const sg=Math.sign(P.x);P.x=sg*wall;P.vl=-sg*Math.abs(P.vl)*.3;P.yaw*=.4;P.v*=Math.pow(.35,dt);P.hp-=P.v*.35*dt;shake=Math.max(shake,4)}
+  const wall=RH-.35,stationOpen=serviceSites.some(q=>q.side===1&&Math.abs(q.z)<35),rightWall=stationOpen?RH+4.5:wall;
+  if(P.x>rightWall||P.x<-wall){const sg=Math.sign(P.x),limit=sg>0?rightWall:wall;P.x=sg*limit;P.vl=-sg*Math.abs(P.vl)*.3;P.yaw*=.4;P.v*=Math.pow(.35,dt);P.hp-=P.v*.35*dt;shake=Math.max(shake,4)}
   const u=P.v*Math.cos(P.yaw);UW=u;dist+=u*dt;scroll+=u*dt;
   if(dist>=11800&&!deliveryGate){deliveryGate={z:dist-12000,mesh:mkDelivery()};scene.add(deliveryGate.mesh)}if(deliveryGate&&!deliveryDone){deliveryGate.z=dist-12000;deliveryGate.mesh.position.z=deliveryGate.z;if(deliveryGate.z>=0&&Math.abs(P.x)<8.5){deliveryDone=true;msg="🏥 وصلت لمدخل المستشفى وسلّمت المشوار";msgT=5}}
   if(dist>=nextRadar){const limit=[60,80,100,120][Math.random()*4|0];radars.push({z:-165,limit,side:Math.random()<.5?-1:1});nextRadar+=rnd(900,1950)}for(const r of radars){r.z+=u*dt;if(!r.done&&r.z>=0){r.done=1;const over=Math.round(P.v*3.6)-r.limit;if(over>5){if(!trainingMode){const fine=Math.min(120,10+Math.ceil(over*1.5));wallet=Math.max(0,wallet-fine);cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv();msg='📸 رادار '+r.limit+' كم/س · مخالفة '+fine+' 🪙';msgT=4}else{msg='🎯 تدريب: رادار '+r.limit+' كم/س';msgT=2}}else{msg='📸 عدّيت الرادار بأمان · الحد '+r.limit+' كم/س';msgT=3}}}radars=radars.filter(r=>{if(r.z>35){if(r.m)scene.remove(r.m);return false}return true});
@@ -446,9 +482,9 @@ function update(dt){
   spawnD-=u*dt;if(spawnD<=0){spawn(-140);spawnD=rnd(16,34)*[1.7,1,.55][S.traffic??1]*(1-Math.min(.35,dist/8000))*(onlineMode?1.35:1)}
   coinD-=u*dt;if(coinD<=0){const ln=Math.random()*LN|0;for(let i=0;i<5;i++)C.push({x:lx(ln),z:-130-i*7});coinD=rnd(70,140)}
   fuelD-=u*dt;if(fuelD<=0){U.push({x:lx(Math.random()*LN|0),z:-130});fuelD=rnd(450,850)}
-  if(dist>=nextService){serviceSites.push({z:-150,side:Math.random()<.5?-1:1});nextService+=rnd(4300,7200);msg="⛽🛠 محطة وقود وتصليح قريبة";msgT=4}for(const q of serviceSites)q.z+=u*dt;if(dist>=nextCw){nextCw+=rnd(720,1480);newCw()}
+  if(dist>=nextService){serviceSites.push({z:-150,side:1});nextService+=rnd(4300,7200);msg="⛽🛠 محطة وقود وتصليح قريبة";msgT=4}for(const q of serviceSites)q.z+=u*dt;if(dist>=nextCw){nextCw+=rnd(720,1480);newCw()}
   if(dist>=nextCp){nextCp+=rnd(1350,2750);newCp()}
-  const sx=sig?P.x+sig*LWm:0;let near=0,polNear=0;const service=serviceSites.find(q=>Math.abs(q.z)<18);$('stationHint').style.display=service&&!trainingMode?'block':'none';if(!trainingMode&&service&&b&&P.v<5){const cost=Math.ceil((100-P.hp)*1.2+(100-P.fuel)*.35);if(wallet>=cost){wallet-=cost;cn.textContent=wallet;$('showroomWallet').textContent=wallet;P.hp=100;P.fuel=100;tx(P.x,-5,'تم الإصلاح والتعبئة -'+cost+' 🪙');serviceSites=serviceSites.filter(q=>q!==service);sv()}else{msg='محتاج '+cost+' عملة للخدمة';msgT=2}}
+  const sx=sig?P.x+sig*LWm:0;let near=0,polNear=0;const service=serviceSites.find(q=>Math.abs(q.z)<18);const atStation=!!service&&P.x>RH-2.8;$('stationHint').textContent=service?(atStation?'⛽ دخل مدخل المحطة يمين واضغط فرامل':'⛽ المحطة يمينك · اتجه للحارة اليمنى'):'';$('stationHint').style.display=service&&!trainingMode?'block':'none';if(!trainingMode&&service&&atStation&&b&&P.v<5){const cost=Math.ceil((100-P.hp)*1.2+(100-P.fuel)*.35);if(wallet>=cost){wallet-=cost;cn.textContent=wallet;$('showroomWallet').textContent=wallet;P.hp=100;P.fuel=100;tx(P.x,-5,'تم الإصلاح والتعبئة -'+cost+' 🪙');serviceSites=serviceSites.filter(q=>q!==service);sv()}else{msg='محتاج '+cost+' عملة للخدمة';msgT=2}}
   for(const e of E){
     let want=e.wreck?0:e.v0,lead=null;
     for(const f of E)if(f!==e&&Math.abs(f.x-e.x)<1.7&&f.z<e.z&&(!lead||f.z>lead.z))lead=f;
@@ -598,7 +634,7 @@ for(let q=0;q<2;q++)for(let i=0;i<9;i++){
 const zbT=tex(128,32,(c,w,h)=>{c.fillStyle='#3b3631';c.fillRect(0,0,w,h);c.fillStyle='#f4f1ea';for(let i=0;i<12;i++)c.fillRect(i*10.6+2,0,5.5,h)},1,1);
 const zbG=new THREE.PlaneGeometry(LN*LWm,3.2);zbG.rotateX(-Math.PI/2);const zbM=new THREE.MeshLambertMaterial({map:zbT});
 const coneG=new THREE.ConeGeometry(.25,.7,8);
-const SZ={fiat:[1.6,3.85],lada:[1.62,4.1],verna:[1.7,4.4],corolla:[1.78,4.6],merc:[1.85,4.9],taxi:[1.62,4.1],police:[1.7,4.4],hiace:[1.9,5.3],truck:[2.4,9],tuk:[1.3,2.7]};
+const SZ={fiat:[1.6,3.85],lada:[1.62,4.1],verna:[1.7,4.4],corolla:[1.78,4.6],merc:[1.85,4.9],taxi:[1.62,4.1],police:[1.7,4.4],hiace:[1.9,5.3],truck:[2.4,9],tuk:[1.3,2.7],suv:[2.05,4.75],sport:[1.92,4.42],pickup:[1.98,5.05]};
 const SD={fiat:{ch:.5,cl:.56,cz:.07,a:.2,rw:.86},lada:{ch:.52,cl:.5,cz:.04,a:.15,rw:.88},verna:{ch:.5,cl:.48,cz:.05,a:.55,rw:.8},corolla:{ch:.5,cl:.46,cz:.06,a:.7,rw:.8},merc:{ch:.46,cl:.44,cz:.08,a:.75,rw:.78}};
 SD.taxi=SD.lada;SD.police=SD.verna;
 function addCarDetail(g,w,l){
@@ -629,7 +665,16 @@ function mkCar(k,c,pl){
     for(const s of[-1,1]){part(g,.06,1,.06,s*Wd*.44,1.3,L*.42,'#222');part(g,.06,1,.06,s*Wd*.44,1.3,-L*.12,'#222')}
     part(g,.22,.2,.1,0,.9,-L/2,'#ffe9a8','#ffd66b');part(g,.4,.12,.05,0,.8,L*.47,'#ff3b2e','#aa1108');addCarDetail(g,Wd,L);return g;
   }
-  const o=SD[k],cy0=.94,cl=L*o.cl,cz=L*o.cz;
+if(k==='suv'){
+    wheels(g,Wd,L,cyl,[-.34,.34],.43);roundedPart(g,Wd,.8,L,0,.72,0,c,.18);roundedPart(g,Wd*.88,.76,L*.48,0,1.35,L*.06,'#243b4b',.12);roundedPart(g,Wd*.92,.12,L*.78,0,1.82,0,c,.07);part(g,Wd*.82,.14,.12,0,.68,-L*.51,'#252b31');part(g,Wd*.82,.13,.12,0,.68,L*.51,'#252b31');for(const side of[-1,1]){part(g,.08,.16,L*.7,side*(Wd*.51),.55,0,'#252b31');part(g,.07,.06,L*.74,side*(Wd*.5),2.05,0,'#222');part(g,.08,.12,.1,side*(Wd*.51),1.23,-L*.3,'#f4f1ea')}lights(.9);addPlate(g,BL,L,.86,pl);addCarDetail(g,Wd,L);return g;
+  }
+  if(k==='sport'){
+    wheels(g,Wd,L,cyl,[-.37,.37],.38);roundedPart(g,Wd,.44,L,0,.55,0,c,.17);roundedPart(g,Wd*.76,.49,L*.38,0,1.02,L*.02,'#243b4b',.1);roundedPart(g,Wd*.64,.08,L*.24,0,1.32,L*.02,c,.05);part(g,Wd*.94,.1,.16,0,.76,-L*.51,'#1d252d');part(g,Wd*.82,.07,.15,0,.75,L*.51,'#242a30');for(const side of[-1,1]){part(g,.09,.17,L*.58,side*(Wd*.51),.5,0,'#222');part(g,.06,.08,.18,side*(Wd*.52),1.02,-L*.24,'#f8f0d0');part(g,.13,.05,.11,side*(Wd*.51),.87,L*.35,'#ff3126')}const wing=new THREE.Group();part(wing,Wd*.78,.08,.14,0,1.32,L*.43,'#242a30');part(wing,.08,.25,.1,-Wd*.31,1.2,L*.43,'#242a30');part(wing,.08,.25,.1,Wd*.31,1.2,L*.43,'#242a30');g.add(wing);lights(.72);addPlate(g,BL,L,.6,pl);addCarDetail(g,Wd,L);return g;
+  }
+  if(k==='pickup'){
+    wheels(g,Wd,L,cyl,[-.34,.34],.4);roundedPart(g,Wd,.68,L,0,.66,0,c,.14);roundedPart(g,Wd*.88,.66,L*.32,0,1.18,-L*.28,'#243b4b',.09);part(g,Wd*.96,.1,L*.43,0,.98,L*.25,c);for(const side of[-1,1]){part(g,.09,.72,L*.46,side*(Wd*.48),1.35,L*.25,c);part(g,.07,.55,L*.34,side*(Wd*.5),1.1,-L*.24,'#303a42');part(g,.07,.08,.11,side*(Wd*.51),1.05,-L*.48,'#ffe9a8')}part(g,Wd*.92,.12,.12,0,.62,-L*.51,'#242a30');part(g,Wd*.92,.12,.12,0,.62,L*.51,'#242a30');lights(.8);addPlate(g,BL,L,.84,pl);addCarDetail(g,Wd,L);return g;
+  }
+    const o=SD[k],cy0=.94,cl=L*o.cl,cz=L*o.cz;
   wheels(g,Wd,L,cyl,[-.32,.32],.38);
   roundedPart(g,Wd,.62,L,0,.63,0,c,.16);
   roundedPart(g,Wd*o.rw,.09,cl*.85,0,cy0+o.ch+.03,cz,k==='taxi'?'#f4f1ea':c,.085);
@@ -670,8 +715,28 @@ function sync(){
   const sirs=m=>{const q=m.userData.sir;if(q){q[0].visible=!!ph;q[1].visible=!ph}};
   for(const e of E){if(!e.m){e.m=mkCar(e.k,e.c);e.m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(e.m)}e.m.position.set(e.x,0,e.z);e.m.rotation.z=e.wreck?.12:0;if(e.pol)sirs(e.m)}
   for(const c of C){if(!c.m){c.m=new THREE.Mesh(coinG,mat('#f2b705','#7a5a00'));scene.add(c.m)}c.m.position.set(c.x,.9,c.z);c.m.rotation.y=t/250}
-  for(const f of U){if(!f.m){f.m=mkCan();scene.add(f.m)}f.m.position.set(f.x,0,f.z);f.m.rotation.y=t/500}for(const r of radars){if(!r.m){r.m=mkRadar(r.limit);scene.add(r.m)}r.m.position.set(r.side*(RH+4),0,r.z)}for(const q of roadSigns){if(!q.m){q.m=mkRoadSign(q.place,q.km);scene.add(q.m)}q.m.position.set(q.side*(RH+4),0,q.z)}if(deliveryGate?.mesh)deliveryGate.mesh.position.z=deliveryGate.z;for(const q of serviceSites){if(!q.m){q.m=new THREE.Group();const pole=new THREE.Mesh(bx(3,2,2),mat('#e4bd6a'));pole.position.set(q.side*(RH+4),1,0);q.m.add(pole);const roof=new THREE.Mesh(bx(4,.25,3),mat('#d9381e'));roof.position.set(q.side*(RH+4),2.15,0);q.m.add(roof);const sign=new THREE.Mesh(bx(2,.7,.15),mat('#f4f1ea'));sign.position.set(q.side*(RH+4),2.8,0);q.m.add(sign);scene.add(q.m)}q.m.position.z=q.z}
-  for(const w of CW){
+  for(const f of U){if(!f.m){f.m=mkCan();scene.add(f.m)}f.m.position.set(f.x,0,f.z);f.m.rotation.y=t/500}for(const r of radars){if(!r.m){r.m=mkRadar(r.limit);scene.add(r.m)}r.m.position.set(r.side*(RH+4),0,r.z)}for(const q of roadSigns){if(!q.m){q.m=mkRoadSign(q.place,q.km);scene.add(q.m)}q.m.position.set(q.side*(RH+4),0,q.z)}if(deliveryGate?.mesh)deliveryGate.mesh.position.z=deliveryGate.z;for(const q of serviceSites){if(!q.m){
+    q.m=new THREE.Group();
+    const apron=new THREE.Mesh(bx(9,.08,15),mat('#555d63'));apron.position.set(-1.3,.04,0);q.m.add(apron);
+    const laneLine=new THREE.Mesh(bx(.12,.1,12),mat('#f4d277'));laneLine.position.set(-4.6,.1,0);q.m.add(laneLine);
+    const canopy=new THREE.Mesh(bx(7,.32,9),mat('#f4f1ea'));canopy.position.set(-.6,4,0);q.m.add(canopy);
+    const fascia=new THREE.Mesh(bx(7.08,.24,.32),mat('#d9381e'));fascia.position.set(-.6,3.78,-4.35);q.m.add(fascia);
+    for(const x of[-3.5,2.3])for(const z of[-3.8,3.8]){const post=new THREE.Mesh(bx(.2,3.7,.2),mat('#dfe5e8'));post.position.set(x,2.1,z);q.m.add(post)}
+    for(const z of[-2.3,2.3]){
+      const island=new THREE.Mesh(bx(1.35,.12,1.55),mat('#d0a64a'));island.position.set(-2,.13,z);q.m.add(island);
+      const pump=new THREE.Mesh(bx(.58,1.28,.56),mat('#f4f1ea'));pump.position.set(-2,.82,z);q.m.add(pump);
+      const screen=new THREE.Mesh(bx(.4,.3,.045),mat('#172e3d'));screen.position.set(-2,1.12,z-.29);q.m.add(screen);
+      const nozzle=new THREE.Mesh(bx(.12,.4,.09),mat('#252b31'));nozzle.position.set(-1.61,.94,z-.13);q.m.add(nozzle);
+      const hose=new THREE.Mesh(new THREE.TorusGeometry(.18,.035,6,12,Math.PI),mat('#222'));hose.position.set(-1.72,.8,z-.18);hose.rotation.z=Math.PI/2;q.m.add(hose);
+    }
+    const store=new THREE.Mesh(bx(4.2,3,6),mat('#e6e8e8'));store.position.set(5.1,1.55,-1);q.m.add(store);
+    const windows=new THREE.Mesh(bx(.08,1.35,2.8),mat('#376174'));windows.position.set(2.98,1.85,-1);q.m.add(windows);
+    const roofTrim=new THREE.Mesh(bx(4.35,.22,6.15),mat('#d9381e'));roofTrim.position.set(5.1,3.12,-1);q.m.add(roofTrim);
+    const signMap=tex(256,92,(c,w,h)=>{c.fillStyle='#0d3348';c.beginPath();c.roundRect(4,4,w-8,h-8,18);c.fill();c.fillStyle='#fff';c.font='bold 48px Cairo,Arial';c.textAlign='center';c.fillText('⛽ محطة وقود',w/2,62)},1,1);
+    const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:signMap,transparent:true,depthTest:false}));sign.scale.set(5.5,1.9,1);sign.position.set(4.5,5.35,-1);q.m.add(sign);
+    scene.add(q.m);
+  }q.m.position.set(q.side*(RH+2.8),0,q.z)}
+  for(const w of CW){  for(const w of CW){
     if(!w.m){w.m=new THREE.Mesh(zbG,zbM);scene.add(w.m)}
     w.m.position.set(0,.03,w.z);
     for(const p of w.peds){
@@ -706,10 +771,10 @@ function hud(){
     hx.fillStyle='rgba(0,0,0,.6)';hx.fillRect(sx-14,sy-3,28,5);hx.fillStyle=e.hp>35?'#4cd964':'#ff4a3a';hx.fillRect(sx-14,sy-3,28*Math.max(0,e.hp)/(e.pol?120:100),5);
   }
   if(st==='play'||paused){
-    const bar=(y,v,col,ic)=>{hx.fillStyle='rgba(0,0,0,.55)';rr(172,y,136,9,4);hx.fill();hx.fillStyle=col;rr(172,y,Math.max(0,136*v/100),9,4);hx.fill();hx.font='13px sans-serif';hx.textAlign='right';hx.fillStyle='#fff';hx.fillText(ic,166,y+9)};
+    const bar=(y,v,col,ic)=>{const bx0=W-150;hx.fillStyle='rgba(0,0,0,.58)';rr(bx0,y,136,10,5);hx.fill();hx.fillStyle=col;rr(bx0,y,Math.max(0,136*v/100),10,5);hx.fill();hx.font='13px sans-serif';hx.textAlign='left';hx.fillStyle='#fff';hx.fillText(ic,bx0-22,y+10)};
     bar(12,P.fuel,P.fuel>20?'#ffb02e':'#ff4a3a','⛽');bar(28,P.hp,P.hp>35?'#4cd964':'#ff4a3a','🛠');
-    hx.textAlign='left';hx.font='18px sans-serif';hx.fillStyle='#ffd54a';if(stars>0)hx.fillText('★'.repeat(stars),10,64);
-    const radarNear=radars.filter(r=>r.z>-95&&r.z<25).sort((a,b)=>Math.abs(a.z)-Math.abs(b.z))[0];if(radarNear){hx.font='800 12px Cairo,sans-serif';hx.fillStyle='#ffe277';hx.fillText('📸 حد الرادار '+radarNear.limit+' كم/س',W/2,156)}
+    hx.textAlign='right';hx.font='18px sans-serif';hx.fillStyle='#ffd54a';if(stars>0)hx.fillText('★'.repeat(stars),W-12,64);
+    const radarNear=radars.filter(r=>r.z>-95&&r.z<25).sort((a,b)=>Math.abs(a.z)-Math.abs(b.z))[0];if(radarNear){hx.font='800 12px Cairo,sans-serif';hx.fillStyle='#ffe277';hx.textAlign='right';hx.fillText('📸 حد الرادار '+radarNear.limit+' كم/س',W-12,156)}
     hx.textAlign='center';
     if(msgT>0){hx.font='800 15px Cairo,sans-serif';hx.lineWidth=4;hx.strokeStyle='rgba(0,0,0,.6)';hx.strokeText(msg,W/2,92);hx.fillStyle='#fff';hx.fillText(msg,W/2,92)}
     let pz=999;for(const e of E)if(e.pol&&!e.leave&&!e.wreck&&e.z>0)pz=Math.min(pz,e.z);
@@ -768,7 +833,7 @@ function loop(t){
   if(on)update(dt);else if(st==='ready')scroll+=6*dt;
   if(!wDrag&&wAng){wAng-=wAng*Math.min(1,dt*7);if(Math.abs(wAng)<.01)wAng=0;wh.style.transform='rotate('+wAng+'rad)'}
   if(!paused)fx(dt);
-  if(onlineConn&&onlineConn.open&&on&&t-onlineLastSent>180){onlineLastSent=t;try{onlineConn.send({kind:'car',x:P.x,dist,speed:Math.round(P.v*3.6),car:sel,yaw:P.yaw})}catch(e){}}
+  if(onlineConn&&onlineConn.open&&on&&t-onlineLastSent>180){onlineLastSent=t;try{onlineConn.send({kind:'car',x:P.x,dist,speed:Math.round(P.v*3.6),car:sel,yaw:P.yaw,name:playerName})}catch(e){}}
   if(AC&&P){const bd=CARS[sel].vm/5,gr=Math.min(4,Math.floor(P.v/bd)),f=(P.v-gr*bd)/bd;eng.frequency.value=48+gr*10+f*(70+(keys.t?30:0));egain.gain.value=on&&!mute&&P.fuel>0?.03+(keys.t?.02:0):0}
   draw();requestAnimationFrame(loop);
 }
@@ -794,14 +859,47 @@ document.querySelectorAll('.pad button').forEach(b=>{
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,off));
   b.addEventListener('contextmenu',e=>e.preventDefault());
 });
-wh.addEventListener('pointerdown',e=>{wh.setPointerCapture(e.pointerId);const r=wh.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;wDrag={cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),w0:wAng}});
-wh.addEventListener('pointermove',e=>{if(!wDrag)return;let a=Math.atan2(e.clientY-wDrag.cy,e.clientX-wDrag.cx)-wDrag.a0;a=Math.atan2(Math.sin(a),Math.cos(a));wAng=clamp(wDrag.w0+a,-2.2,2.2);wh.style.transform='rotate('+wAng+'rad)'});
-['pointerup','pointercancel'].forEach(ev=>wh.addEventListener(ev,()=>{wDrag=null}));
+wh.addEventListener('pointerdown',e=>{e.preventDefault();const r=wh.getBoundingClientRect();try{wh.setPointerCapture(e.pointerId)}catch(err){}wDrag={x0:e.clientX,w0:wAng,width:r.width};wh.classList.add('dragging')},{passive:false});
+wh.addEventListener('pointermove',e=>{if(!wDrag)return;e.preventDefault();const dx=e.clientX-wDrag.x0;wAng=clamp(wDrag.w0+dx/wDrag.width*4.4,-2.2,2.2);wh.style.transform='rotate('+wAng+'rad)'},{passive:false});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>wh.addEventListener(ev,()=>{wDrag=null;wh.classList.remove('dragging')}));
 const radio=$('radioAudio'),quranStream='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';let quranHls=null,radioCity='cairo',localTracks=[],localTrackUrls=[],localTrackIndex=0,radioMode='stream';function setRadioCity(city){radioCity=city;$('detectedCity').textContent='إذاعة القرآن الكريم · '+(city==='giza'?'الجيزة':'القاهرة')+' (القاهرة الكبرى)';$('radioStatus').textContent='بث القاهرة الرسمي يخدم القاهرة والجيزة.'}function stopHls(){if(quranHls){quranHls.destroy();quranHls=null}}function clearRadioSource(){stopHls();radio.pause();radio.removeAttribute('src');radio.load()}function playRadio(){clearRadioSource();radioMode='stream';$('musicPlay').textContent='⏸ إيقاف البث';if(!radio.canPlayType('application/vnd.apple.mpegurl')){if(window.Hls&&Hls.isSupported()){quranHls=new Hls({enableWorker:true});quranHls.loadSource(quranStream);quranHls.attachMedia(radio);quranHls.on(Hls.Events.MANIFEST_PARSED,()=>radio.play().then(()=>{$('radioStatus').textContent='📡 بث مباشر · إذاعة القرآن الكريم من القاهرة'}).catch(()=>{}));quranHls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)$('radioStatus').textContent='تعذر الاتصال بالبث الآن. حاول مرة أخرى.'})}else{$('radioStatus').textContent='المتصفح لا يدعم تشغيل البث؛ جرّب اختيار أغنية من جهازك.';return}}else{radio.src=quranStream;radio.play().then(()=>{$('radioStatus').textContent='📡 بث مباشر · إذاعة القرآن الكريم من القاهرة'}).catch(()=>{$('radioStatus').textContent='تعذر بدء البث. اضغط تشغيل مرة أخرى.'})}}function playLocalTrack(index,autoplay=true){if(!localTracks.length){$('radioStatus').textContent='اختار ملفات أغاني من جهازك الأول.';return}localTrackIndex=(index+localTracks.length)%localTracks.length;clearRadioSource();radioMode='local';radio.src=localTrackUrls[localTrackIndex];$('trackSelect').value=String(localTrackIndex);$('musicPlay').textContent='▶️ تشغيل البث';if(autoplay)radio.play().then(()=>{$('localMusicPlay').textContent='⏸ إيقاف الأغنية';$('radioStatus').textContent='🎵 الآن: '+localTracks[localTrackIndex].name}).catch(()=>{$('radioStatus').textContent='اضغط تشغيل الأغاني لبدء الملف المحدد.'})}function toggleStream(){if(radioMode==='stream'&&!radio.paused){radio.pause();stopHls();$('musicPlay').textContent='▶️ تشغيل البث';$('radioStatus').textContent='تم إيقاف البث.'}else playRadio()}$('musicPlay').onclick=toggleStream;$('localMusicPlay').onclick=()=>{if(radioMode==='local'&&!radio.paused){radio.pause();$('localMusicPlay').textContent='▶️ تشغيل الأغاني'}else playLocalTrack(localTrackIndex,true)};$('musicFiles').onchange=e=>{localTracks=Array.from(e.target.files||[]);localTrackUrls.forEach(u=>URL.revokeObjectURL(u));localTrackUrls=localTracks.map(f=>URL.createObjectURL(f));const list=$('trackSelect');list.innerHTML='';localTracks.forEach((f,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=f.name;list.appendChild(o)});list.disabled=!localTracks.length;localTrackIndex=0;$('localMusicPlay').textContent='▶️ تشغيل الأغاني';if(localTracks.length){playLocalTrack(0,false);$('radioStatus').textContent='تمت إضافة '+localTracks.length+' أغنية من جهازك. اضغط تشغيل الأغاني.'}};$('trackSelect').onchange=()=>playLocalTrack(Number($('trackSelect').value)||0,false);$('musicNext').onclick=()=>playLocalTrack(localTrackIndex+1,true);$('musicPrev').onclick=()=>playLocalTrack(localTrackIndex-1,true);radio.onended=()=>{if(radioMode==='local'&&localTracks.length)playLocalTrack(localTrackIndex+1,true)};$('locateCity').onclick=()=>{if(!navigator.geolocation){$('radioStatus').textContent='تحديد الموقع غير متاح؛ اختر القاهرة أو الجيزة يدويًا.';return}navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lon=p.coords.longitude;setRadioCity(lat>=29.8&&lat<=30.25&&lon>=30.9&&lon<=31.45&&lat<30.02?'giza':'cairo');$('radioStatus').textContent='تم تحديد المنطقة على جهازك فقط؛ لم نرسل موقعك لخادم اللعبة.'},()=>{$('radioStatus').textContent='لم يُسمح بالموقع. اختر القاهرة أو الجيزة يدويًا.'},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};$('cairoCity').onclick=()=>setRadioCity('cairo');$('gizaCity').onclick=()=>setRadioCity('giza');$('radioBtn').onclick=()=>{if(st==='play'&&!paused)pause();$('radioPanel').classList.add('open')};$('radioClose').onclick=()=>$('radioPanel').classList.remove('open');$('negotiateBtn').onclick=()=>{if(driverPref!=='free'){$('negotiationMessage').textContent='السواق رفض الصلح المجاني. ادفع '+pendingNegCost+' 🪙 أو اختار الهروب.';return}$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;msg='🤝 السواق وافق على الصلح مجانًا';msgT=4};$('payDealBtn').onclick=()=>{if(wallet<pendingNegCost){$('negotiationMessage').textContent='معاك '+wallet+' 🪙 بس، والسواق طالب '+pendingNegCost+'. اختار الهروب أو جرّب الصلح المجاني.';return}wallet-=pendingNegCost;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv();$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;msg='🤝 اتفقت مع السواق · -'+pendingNegCost+' 🪙';msgT=4};$('fleeBtn').onclick=()=>{$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;escapeT=0;crime(1,'هربت بعد الخبطة · الشرطة بتطاردك');polT=0};$('exitGame').onclick=exitToMenu;$('go').addEventListener('click',()=>start(false));$('trainingBtn').onclick=()=>start(true);function refreshUpgrades(){const n={speed:'السرعة',brake:'الفرامل',launch:'الانطلاقة'};$('upgradeInfo').innerHTML=Object.keys(upgrades).map(k=>'<button data-up="'+k+'">ترقية '+n[k]+' · مستوى '+upgrades[k]+' · '+((upgrades[k]+1)*80)+' 🪙</button>').join('');$('upgradeInfo').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up,c=(upgrades[k]+1)*80;if(wallet<c){sm.textContent='تحتاج '+c+' عملة للترقية';return}wallet-=c;upgrades[k]++;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv();refreshUpgrades()})}refreshUpgrades();$('showUpgradeBtn').onclick=()=>{const box=$('upgradeInfo'),open=box.classList.toggle('open');$('showUpgradeBtn').setAttribute('aria-expanded',open);$('showUpgradeBtn').textContent=open?'✖ إخفاء الترقيات':'⚙️ ترقيات العربية'};$('settingsBtn').onclick=()=>{$('settingsPanel').classList.add('open');refreshUpgrades()};$('mainSettings').onclick=()=>{$('settingsPanel').classList.add('open');refreshUpgrades()};$('mainShowroom').onclick=()=>{$('showroomPanel').classList.add('open');cbox.style.display='grid'};$('showroomClose').onclick=()=>{$('showroomPanel').classList.remove('open');cbox.style.display='grid'};$('settingsClose').onclick=()=>$('settingsPanel').classList.remove('open');let themeChoice='dark';try{themeChoice=localStorage.getItem('carTheme')==='light'?'light':'dark'}catch(e){}document.documentElement.dataset.theme=themeChoice;const themeBtn=$('themeToggle');function paintTheme(){const names={ar:'المظهر',en:'Theme',es:'Tema',pt:'Tema',fr:'Thème'},dark={ar:'داكن',en:'Dark',es:'Oscuro',pt:'Escuro',fr:'Sombre'},light={ar:'فاتح',en:'Light',es:'Claro',pt:'Claro',fr:'Clair'};themeBtn.textContent='🌗 '+names[currentLang]+': '+(themeChoice==='dark'?dark[currentLang]:light[currentLang]);document.querySelector('meta[name=theme-color]').content=themeChoice==='dark'?'#081321':'#eef5fb'}paintTheme();function paintRain(){const names={ar:'المطر',en:'Rain',es:'Lluvia',pt:'Chuva',fr:'Pluie'},on={ar:'مفتوح',en:'On',es:'Activada',pt:'Ligada',fr:'Activée'},off={ar:'مغلق',en:'Off',es:'Desactivada',pt:'Desligada',fr:'Désactivée'};$('rainToggle').textContent='🌧 '+names[currentLang]+': '+(rain?on[currentLang]:off[currentLang])}themeBtn.onclick=()=>{themeChoice=themeChoice==='dark'?'light':'dark';document.documentElement.dataset.theme=themeChoice;try{localStorage.setItem('carTheme',themeChoice)}catch(e){}paintTheme()};$('rainToggle').onclick=()=>{rain=!rain;sv();paintRain()};applyLanguage();paintTheme();paintRain();$('repairNow').onclick=()=>{const c=Math.ceil((100-P.hp)*1.2+(100-P.fuel)*.35);if(wallet>=c){wallet-=c;P.hp=100;P.fuel=100;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv()}else sm.textContent='تحتاج '+c+' عملة للإصلاح والتعبئة'};
 
 function onlineStatus(s){$('onlineStatus').textContent=s}
+
+function appendOnlineChat(text,who){
+  const row=document.createElement('div');row.textContent=(who||'صاحبك')+': '+text;$('onlineChatLog').appendChild(row);$('onlineChatLog').scrollTop=$('onlineChatLog').scrollHeight;
+}
+function attachVoiceCall(call){
+  onlineVoiceCall=call;
+  call.on('stream',stream=>{$('remoteVoice').srcObject=stream;$('remoteVoice').play().then(()=>{$('voiceStatus').textContent='🎙️ الصوت متصل'}).catch(()=>{$('voiceStatus').textContent='اضغط الشاشة لتشغيل صوت صاحبك'})});
+  call.on('close',()=>{if(onlineVoiceCall===call)onlineVoiceCall=null});
+  call.on('error',()=>{$('voiceStatus').textContent='تعذر توصيل الصوت؛ جرّب إيقافه وتشغيله مرة أخرى'});
+}
+function maybeCallVoice(){
+  if(onlineRole!=='guest'||!onlineVoiceRemoteReady||!onlineMicStream||!onlinePeer||!onlineConn||onlineVoiceCall)return;
+  const call=onlinePeer.call(onlineConn.peer,onlineMicStream);if(call)attachVoiceCall(call);
+}
+async function toggleVoiceChat(){
+  if(onlineMicStream){for(const track of onlineMicStream.getTracks())track.stop();onlineMicStream=null;if(onlineVoiceCall){onlineVoiceCall.close();onlineVoiceCall=null}$('voiceChatBtn').textContent='🎙️ تفعيل الصوت';$('voiceStatus').textContent='تم إيقاف الميكروفون.';return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('voiceStatus').textContent='الصوت يحتاج HTTPS ومتصفحًا يدعم الميكروفون.';return}
+  if(!onlineConn||!onlineConn.open){$('voiceStatus').textContent='اتصل بصاحبك أولًا لفتح الصوت.';return}
+  try{
+    onlineMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+    $('voiceChatBtn').textContent='🔇 إيقاف الصوت';$('voiceStatus').textContent='الميكروفون يعمل. انتظر تفعيل صاحبك للصوت.';
+    onlineConn.send({kind:'voice-ready'});maybeCallVoice();
+  }catch(e){onlineMicStream=null;$('voiceStatus').textContent='لم يتم السماح بالميكروفون؛ راجع إذن الموقع وحاول مجددًا.'}
+}
+function sendOnlineChat(){
+  const input=$('onlineChatInput'),text=input.value.trim().slice(0,180);if(!text)return;
+  if(!onlineConn||!onlineConn.open){$('voiceStatus').textContent='لا يوجد اتصال بالغرفة الآن.';return}
+  onlineConn.send({kind:'chat',text,name:playerName});appendOnlineChat(text,playerName||'أنا');input.value='';
+}
+$('chatSendBtn').onclick=sendOnlineChat;
+$('onlineChatInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendOnlineChat()}});
+$('voiceChatBtn').onclick=toggleVoiceChat;
+
 function closeOnlineSession(){
-  if(onlineConn){try{onlineConn.close()}catch(e){}onlineConn=null}
+  if(onlineMicStream){for(const track of onlineMicStream.getTracks())track.stop();onlineMicStream=null}if(onlineVoiceCall){try{onlineVoiceCall.close()}catch(e){}onlineVoiceCall=null}onlineVoiceRemoteReady=false;$('remoteVoice').srcObject=null;$('voiceChatBtn').textContent='🎙️ تفعيل الصوت';if(onlineConn){try{onlineConn.close()}catch(e){}onlineConn=null}
   if(onlinePeer){try{onlinePeer.destroy()}catch(e){}onlinePeer=null}
   onlineRemote=null;onlineStarted=false;onlineRoom='';onlineRole='';
   if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}
@@ -815,9 +913,10 @@ function beginOnlinePlay(){
 function watchOnlineConnection(conn){
   if(onlineConn&&onlineConn!==conn){conn.close();return}
   onlineConn=conn;
+  if(onlinePeer)onlinePeer.on('call',call=>{if(!onlineMicStream){call.close();$('voiceStatus').textContent='اضغط تفعيل الصوت عند الطرفين أولًا.';return}call.answer(onlineMicStream);attachVoiceCall(call)});
   conn.on('open',()=>{onlineStatus('اتصل صاحبك! جاري بدء الجولة…');beginOnlinePlay()});
-  conn.on('data',d=>{if(d&&d.kind==='car'&&Number.isFinite(d.x)&&Number.isFinite(d.dist)){onlineRemote={x:clamp(d.x,-RH,RH),dist:d.dist,car:clamp(d.car|0,0,CARS.length-1),yaw:Number(d.yaw)||0,speed:Number(d.speed)||0}}});
-  conn.on('close',()=>{onlineConn=null;onlineRemote=null;if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}if(st==='play'){msg='📡 صاحبك خرج من الغرفة';msgT=4}});
+  conn.on('data',d=>{if(!d)return;if(d.kind==='car'&&Number.isFinite(d.x)&&Number.isFinite(d.dist)){onlineRemote={x:clamp(d.x,-RH,RH),dist:d.dist,car:clamp(d.car|0,0,CARS.length-1),yaw:Number(d.yaw)||0,speed:Number(d.speed)||0,name:typeof d.name==='string'?d.name.slice(0,18):'صاحبك'}}else if(d.kind==='chat'&&typeof d.text==='string')appendOnlineChat(d.text.slice(0,180),typeof d.name==='string'?d.name.slice(0,18):'صاحبك');else if(d.kind==='voice-ready'){onlineVoiceRemoteReady=true;$('voiceStatus').textContent=onlineMicStream?'جاري توصيل الصوت…':'صاحبك جاهز للصوت. اضغط تفعيل الصوت.';maybeCallVoice()}});
+  conn.on('close',()=>{onlineConn=null;onlineRemote=null;if(onlineMicStream){for(const track of onlineMicStream.getTracks())track.stop();onlineMicStream=null}if(onlineVoiceCall){try{onlineVoiceCall.close()}catch(e){}onlineVoiceCall=null}if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}if(st==='play'){msg='📡 صاحبك خرج من الغرفة';msgT=4}});
   conn.on('error',()=>onlineStatus('حصلت مشكلة في الاتصال. جرّب كود غرفة جديد.'));
 }
 function openOnline(){
