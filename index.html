@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="WyS1r6Sxm5fRcYq8kuXKeVJwZcpDKu3FXmQ1WtK_gm4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سواقة علي الدائري 3D | v7.2</title>
+<title>سواقة علي الدائري 3D | v7.3</title>
 <meta name="description" content="العب سواقة على الدائري، لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك، اهرب من الزحمة والشرطة، وطوّر عربيتك على الطريق.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b1524">
 <meta property="og:type" content="website">
-<meta property="og:title" content="سواقة علي الدائري 3D | v7.2">
+<meta property="og:title" content="سواقة علي الدائري 3D | v7.3">
 <meta property="og:description" content="لعبة قيادة سيارات ثلاثية الأبعاد مجانية بالعربية. اختار عربيتك وابدأ التحدي.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -145,6 +145,22 @@ body.playing.third-person #speedHud{position:fixed;top:auto;left:50%;right:auto;
 body.playing.third-person #speedHud small{font-size:.68rem}
 body.playing #wheel{border-color:#b9c9d4}
 body.training #trainingBtn{display:none}
+
+#onlinePanel{display:none;position:fixed;inset:0;z-index:12000;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 60px) 18px 24px;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;background:radial-gradient(ellipse at 15% 5%,#1d6683,#091524 72%);color:#f3f8ff}
+#onlinePanel.open{display:flex}
+#roomCodeBox[hidden],#joinRoomBox[hidden]{display:none!important}
+#onlinePanel h2{margin:0;padding:12px 20px;border-radius:16px;background:#17324b}
+#onlinePanel p{max-width:36ch;line-height:1.7;color:#c3d6e5;margin:0}
+#onlinePanel button{border:1px solid #6fa7c5;border-radius:12px;padding:10px 16px;background:linear-gradient(135deg,#237da0,#17667c);color:white;font-weight:800}
+#onlinePanel #onlineClose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background:#df5343;border-color:#f18a72}
+#onlinePanel input{width:min(52vw,210px);padding:11px;border:1px solid #7899ad;border-radius:10px;background:#fff;color:#102334;text-align:center;font:800 1.1rem Cairo,sans-serif;letter-spacing:3px}
+#onlinePanel #roomCodeBox{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border:1px solid #8cc4df66;border-radius:14px;background:#112940}
+#onlinePanel #roomCode{font-size:1.5rem;letter-spacing:4px;color:#ffdc76}
+#onlineStatus{min-height:1.5em;color:#d4e4ee;max-width:42ch}
+.menuActions{max-width:390px}
+#onlineBtn{background:linear-gradient(135deg,#237da0,#17667c);color:#fff;font-weight:800;border-radius:11px;padding:9px 12px}
+body.online #trainingTag{display:block;background:#174b8bdb}
+body.online #trainingTag::after{content:""}
 </style>
 </head>
 <body>
@@ -157,7 +173,7 @@ body.training #trainingBtn{display:none}
    <div><small>أعلى نتيجة</small><span id="bs">0</span></div>
   </div>
   <div id="wrap">
-   <canvas id="cv"></canvas><canvas id="hc"></canvas><span id="versionTag">v7.2</span><span id="trainingTag">🎯 تدريب · بلا فلوس</span><button id="settingsBtn">⚙️ الإعدادات</button><div id="settingsPanel"><h2>الإعدادات</h2><div><button id="rainToggle">🌧 المطر</button><button id="repairNow">🛠 إصلاح وتعبئة</button><button id="themeToggle" type="button">🌗 المظهر: داكن</button></div><button id="settingsClose">إغلاق</button></div><div id="negotiationPanel" role="dialog" aria-modal="true"><h2>🚗 خبطة مع عربية</h2><p id="negotiationMessage">اتفق مع السواق أو اهرب.</p><div><button id="negotiateBtn">🕊️ صلح مجانًا</button><button id="payDealBtn">🪙 ادفع</button><button id="fleeBtn">🏃 اهرب</button></div></div><div id="showroomPanel"><h2>🚘 معرض العربيات</h2><p>اختار عربية أو اشتريها بالعملات، وبعدها ابدأ اللعب.</p><div id="showroomWalletBox">🪙 رصيدك <strong id="showroomWallet">0</strong></div><div id="selectedCarUpgrade"><span>عربيتك المختارة</span><strong id="selectedCarName"></strong><button id="showUpgradeBtn" aria-expanded="false">⚙️ ترقيات العربية</button><div id="upgradeInfo"></div></div><div id="cars"></div><small id="sm">العربيات المقفولة بتتشترى بالعملات 🪙</small><button id="showroomClose">رجوع</button></div><div class="stationHint" id="stationHint">اضغط فرامل للتزود بالوقود والإصلاح</div><div id="radioPanel" role="dialog" aria-modal="true"><h2>📻 راديو العربية</h2><button id="radioClose">إغلاق</button><p>بث مباشر لإذاعة القرآن الكريم الرسمية من القاهرة، متاح في القاهرة والجيزة.</p><div id="stationCard"><b id="detectedCity">إذاعة القرآن الكريم · القاهرة الكبرى</b><span>اختيار المنطقة لتوضيح موقع اللعب فقط؛ الإذاعة واحدة في القاهرة والجيزة.</span></div><div id="radioControls"><button id="locateCity">📍 حدّد موقعي</button><button id="cairoCity">القاهرة</button><button id="gizaCity">الجيزة</button></div><audio id="radioAudio" controls preload="none" crossorigin="anonymous"></audio><button id="musicPlay">▶️ تشغيل البث</button><div id="localMusicBox"><b>🎵 أغاني من جهازك</b><label id="musicPicker">اختار ملفات صوت<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple></label><select id="trackSelect" aria-label="أغانيك" disabled><option>اختار أغاني من جهازك</option></select><div id="localMusicControls"><button id="musicPrev">⏮ السابق</button><button id="localMusicPlay">▶️ تشغيل الأغاني</button><button id="musicNext">التالي ⏭</button></div></div><small id="radioStatus">اضغط تشغيل للبث، أو اختار أغاني من جهازك.</small></div>
+   <canvas id="cv"></canvas><canvas id="hc"></canvas><span id="versionTag">v7.3</span><span id="trainingTag">🎯 تدريب · بلا فلوس</span><div id="onlinePanel" role="dialog" aria-modal="true"><h2>🌐 العب مع صاحبك</h2><p>أنشئ غرفة وشارك كودها مع صاحبك، أو ادخل كوده.</p><button id="createRoomBtn">إنشاء غرفة</button><div id="roomCodeBox" hidden>كود الغرفة <strong id="roomCode">------</strong><button id="copyRoomBtn">نسخ الكود</button></div><div id="joinRoomBox"><input id="joinRoomInput" inputmode="numeric" maxlength="6" placeholder="اكتب كود الغرفة" aria-label="كود الغرفة"><button id="joinRoomBtn">دخول الغرفة</button></div><small id="onlineStatus">الاتصال يحتاج إنترنت عند اللاعبين.</small><button id="onlineClose">إغلاق</button></div><button id="settingsBtn">⚙️ الإعدادات</button><div id="settingsPanel"><h2>الإعدادات</h2><div><button id="rainToggle">🌧 المطر</button><button id="repairNow">🛠 إصلاح وتعبئة</button><button id="themeToggle" type="button">🌗 المظهر: داكن</button></div><button id="settingsClose">إغلاق</button></div><div id="negotiationPanel" role="dialog" aria-modal="true"><h2>🚗 خبطة مع عربية</h2><p id="negotiationMessage">اتفق مع السواق أو اهرب.</p><div><button id="negotiateBtn">🕊️ صلح مجانًا</button><button id="payDealBtn">🪙 ادفع</button><button id="fleeBtn">🏃 اهرب</button></div></div><div id="showroomPanel"><h2>🚘 معرض العربيات</h2><p>اختار عربية أو اشتريها بالعملات، وبعدها ابدأ اللعب.</p><div id="showroomWalletBox">🪙 رصيدك <strong id="showroomWallet">0</strong></div><div id="selectedCarUpgrade"><span>عربيتك المختارة</span><strong id="selectedCarName"></strong><button id="showUpgradeBtn" aria-expanded="false">⚙️ ترقيات العربية</button><div id="upgradeInfo"></div></div><div id="cars"></div><small id="sm">العربيات المقفولة بتتشترى بالعملات 🪙</small><button id="showroomClose">رجوع</button></div><div class="stationHint" id="stationHint">اضغط فرامل للتزود بالوقود والإصلاح</div><div id="radioPanel" role="dialog" aria-modal="true"><h2>📻 راديو العربية</h2><button id="radioClose">إغلاق</button><p>بث مباشر لإذاعة القرآن الكريم الرسمية من القاهرة، متاح في القاهرة والجيزة.</p><div id="stationCard"><b id="detectedCity">إذاعة القرآن الكريم · القاهرة الكبرى</b><span>اختيار المنطقة لتوضيح موقع اللعب فقط؛ الإذاعة واحدة في القاهرة والجيزة.</span></div><div id="radioControls"><button id="locateCity">📍 حدّد موقعي</button><button id="cairoCity">القاهرة</button><button id="gizaCity">الجيزة</button></div><audio id="radioAudio" controls preload="none" crossorigin="anonymous"></audio><button id="musicPlay">▶️ تشغيل البث</button><div id="localMusicBox"><b>🎵 أغاني من جهازك</b><label id="musicPicker">اختار ملفات صوت<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple></label><select id="trackSelect" aria-label="أغانيك" disabled><option>اختار أغاني من جهازك</option></select><div id="localMusicControls"><button id="musicPrev">⏮ السابق</button><button id="localMusicPlay">▶️ تشغيل الأغاني</button><button id="musicNext">التالي ⏭</button></div></div><small id="radioStatus">اضغط تشغيل للبث، أو اختار أغاني من جهازك.</small></div>
    <button class="tl" id="pz" aria-label="إيقاف">⏸</button>
    <button class="tl" id="mu" aria-label="الصوت">🔊</button><button class="tl" id="cm" aria-label="الكاميرا">🎥</button><button class="tl" id="tn" aria-label="نهار وليل">🌗</button><button class="tl tr" id="hn" aria-label="كلاكس">📣</button><button class="tl tr" id="sL" aria-label="إشارة شمال">⬅️</button><button class="tl tr" id="sR" aria-label="إشارة يمين">➡️</button><button class="tl tr" id="hz" aria-label="انتظار">⚠️</button><button class="tl tr" id="hd" aria-label="كشافات">💡</button><button class="tl" id="radioBtn" aria-label="راديو">🎵</button>
    <div id="ov">
@@ -165,7 +181,7 @@ body.training #trainingBtn{display:none}
     <h1 id="t">سواقة على الدائري | سواقة على الدائري 3D</h1>
     <p id="m">لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن»؛ الإعدادات فيها المطر والتحكم وتطوير العربية.</p>
     <div id="opts"></div>
-    <div class="menuActions"><button id="go">🎮 العب الآن</button><button id="trainingBtn">🎯 تدريب</button><button id="exitGame" style="display:none">🚪 اخرج للقائمة</button><button id="mainShowroom">🚘 المعرض</button><button id="mainSettings">⚙️ الإعدادات</button></div>
+    <div class="menuActions"><button id="go">🎮 العب الآن</button><button id="trainingBtn">🎯 تدريب</button><button id="onlineBtn">🌐 العب أونلاين</button><button id="exitGame" style="display:none">🚪 اخرج للقائمة</button><button id="mainShowroom">🚘 المعرض</button><button id="mainSettings">⚙️ الإعدادات</button></div>
    </div>
   </div>
  </div>
@@ -175,6 +191,7 @@ body.training #trainingBtn{display:none}
   <div><button class="sm" data-k="b">فرامل</button><button class="sm" data-k="t">بنزين</button></div>
  </div>
 </div>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
@@ -200,7 +217,8 @@ const TY=[
 {k:'hiace',wt:.13,v:[11,20],c:['#1f5fbf','#c0261b','#2f9e6f','#e07b00'],m:2000},
 {k:'truck',wt:.09,v:[8,15],c:['#8a5a2b','#3d5a80','#6b7a3a'],m:6000},
 {k:'tuk',wt:.09,v:[6,10],c:['#2f9e6f','#e0a526','#c0261b'],m:450}];
-let st='ready',paused=false,trainingMode=false,sel=0,P,E=[],C=[],U=[],PT=[],TX=[],scroll=0,dist=0,coinsGot=0,bonus=0,best=0,wallet=0,owned=[0],spawnD=0,coinD=0,fuelD=0,last=0,shake=0,flash=0,mute=false,AC,eng,egain,nn=0,wAng=0,wDrag=null,UW=0,pm,pmI=-1;let rain=false,serviceSites=[],nextService=5300,radars=[],nextRadar=900,roadSigns=[],nextRoadSign=650,deliveryGate=null,deliveryDone=false,negotiationOpen=false,pendingNegCost=0,driverPref='free',escapeT=0,fuelEmptyNotified=false,upgrades={speed:0,brake:0,launch:0};
+let st='ready',paused=false,trainingMode=false,onlineMode=false,sel=0,P,E=[],C=[],U=[],PT=[],TX=[],scroll=0,dist=0,coinsGot=0,bonus=0,best=0,wallet=0,owned=[0],spawnD=0,coinD=0,fuelD=0,last=0,shake=0,flash=0,mute=false,AC,eng,egain,nn=0,wAng=0,wDrag=null,UW=0,pm,pmI=-1;let rain=false,serviceSites=[],nextService=5300,radars=[],nextRadar=900,roadSigns=[],nextRoadSign=650,deliveryGate=null,deliveryDone=false,negotiationOpen=false,pendingNegCost=0,driverPref='free',escapeT=0,fuelEmptyNotified=false,upgrades={speed:0,brake:0,launch:0};
+let onlinePeer=null,onlineConn=null,onlineRole='',onlineRoom='',onlineRemote=null,onlineRemoteMesh=null,onlineRemoteTag=null,onlineRemoteCar=-1,onlineLastSent=0,onlineStarted=false;
 let stars=0,starT=0,CW=[],CP=[],nextCw=1050,nextCp=1850,chap=0,sig=0,sigT=0,haz=0,HL=0,hornT=0,hornCd=0,bustT=0,msg='',msgT=0,polT=0,sirT=0,sirPh=0,flow=16,holdT=0,lastPh=false,IND=[],BRK=[],HLG=[];
 const keys={l:0,r:0,t:0,b:0,h:0},S={ctl:0,gas:0,tod:2,cam:0,traffic:1};
 try{best=+localStorage.getItem('carBest')||0;wallet=+localStorage.getItem('carCoins')||0;if(localStorage.getItem('carCoinsRecovery72')!=='1'){wallet=Math.max(wallet,601);localStorage.setItem('carCoinsRecovery72','1');localStorage.setItem('carCoins',wallet)}sel=+localStorage.getItem('car3Sel')||0;owned=JSON.parse(localStorage.getItem('car3Own')||'[0]');Object.assign(S,JSON.parse(localStorage.getItem('car3Set')||'{}'));rain=localStorage.getItem('carRain')==='1';upgrades=Object.assign(upgrades,JSON.parse(localStorage.getItem('carUpgrades')||'{}'))}catch(e){}
@@ -289,16 +307,16 @@ function applyOpts(){
 }
 applyOpts();$('settingsPanel').appendChild(ob);
 
-function start(training=false){
+function start(training=false,online=false){
   if(paused){paused=false;$('exitGame').style.display='none';ov.classList.add('hide');last=performance.now();return}
-  trainingMode=!!training;audio();reset();st='play';document.body.classList.toggle('training',trainingMode);document.body.classList.add('playing');$('settingsBtn').style.display='block';document.querySelector('.pad').style.display='flex';ov.classList.add('hide');last=performance.now();chap=1;STORY[1].d=rnd(650,1450);STORY[2].d=STORY[1].d+rnd(1250,2250);STORY[3].d=STORY[2].d+rnd(1500,2700);STORY[4].d=STORY[3].d+rnd(1500,2600);STORY[5].d=12000;const tales=[['ليلة التوصيلة 🌙','الساعة متأخرة، ومعاك طلب مستعجل لازم يوصل قبل الفجر. اختار طريقك بحذر وتابع البنزين.'],['مشوار إنقاذ 🚑','المستشفى مستنية مستلزمات مهمة. كل قرار على الطريق هيغير شكل الرحلة.'],['طريق الرجوع 🛣️','مشوار طويل على الدائري بعد يوم مرهق. اجمع العملات وخلي العربية جاهزة للطوارئ.']];const tale=tales[Math.random()*tales.length|0];STORY[0].t=tale[0];STORY[0].m=tale[1];STORY[2].m=Math.random()<.5?'كمين متحرك قدامك! اختار حارة آمنة والتزم بالسرعة.':'فيه نقطة تفتيش على الطريق؛ خفف السرعة وانتبه للمسار.';STORY[4].m=Math.random()<.5?'مشوارك لسه طويل ومؤشر البنزين بينزل. دور على محطة الخدمة كل ٦ كم.':'المحطة التالية بعد مسافة قصيرة؛ حافظ على الوقود وحالة العربية.';if(trainingMode){$('t').textContent='وضع التدريب';$('m').textContent='بنزين وتحمل بلا حدود، بلا عملات أو خسارة. صدمات السيارات ارتدادات آمنة، والشرطة قد تطاردك دون الإمساك بك.';$('exitGame').style.display='inline-block';$('mainShowroom').style.display='none';$('mainSettings').style.display='none';ov.classList.add('hide');return}card(0);
+  trainingMode=!!training;onlineMode=!!online;onlineStarted=onlineMode;audio();reset();st='play';document.body.classList.toggle('training',trainingMode);document.body.classList.toggle('online',onlineMode);$('trainingTag').textContent=onlineMode?'🌐 أونلاين · مع صاحبك':'🎯 تدريب · بلا فلوس';document.body.classList.add('playing');$('settingsBtn').style.display='block';document.querySelector('.pad').style.display='flex';ov.classList.add('hide');last=performance.now();chap=1;STORY[1].d=rnd(650,1450);STORY[2].d=STORY[1].d+rnd(1250,2250);STORY[3].d=STORY[2].d+rnd(1500,2700);STORY[4].d=STORY[3].d+rnd(1500,2600);STORY[5].d=12000;const tales=[['ليلة التوصيلة 🌙','الساعة متأخرة، ومعاك طلب مستعجل لازم يوصل قبل الفجر. اختار طريقك بحذر وتابع البنزين.'],['مشوار إنقاذ 🚑','المستشفى مستنية مستلزمات مهمة. كل قرار على الطريق هيغير شكل الرحلة.'],['طريق الرجوع 🛣️','مشوار طويل على الدائري بعد يوم مرهق. اجمع العملات وخلي العربية جاهزة للطوارئ.']];const tale=tales[Math.random()*tales.length|0];STORY[0].t=tale[0];STORY[0].m=tale[1];STORY[2].m=Math.random()<.5?'كمين متحرك قدامك! اختار حارة آمنة والتزم بالسرعة.':'فيه نقطة تفتيش على الطريق؛ خفف السرعة وانتبه للمسار.';STORY[4].m=Math.random()<.5?'مشوارك لسه طويل ومؤشر البنزين بينزل. دور على محطة الخدمة كل ٦ كم.':'المحطة التالية بعد مسافة قصيرة؛ حافظ على الوقود وحالة العربية.';if(trainingMode||onlineMode){$('t').textContent=onlineMode?'أونلاين مع صاحبك':'وضع التدريب';$('m').textContent=onlineMode?'اتصال مباشر بين اللاعبين. شوف عربية صاحبك وتسابقوا على الطريق.':'بنزين وتحمل بلا حدود، بلا عملات أو خسارة. صدمات السيارات ارتدادات آمنة، والشرطة قد تطاردك دون الإمساك بك.';$('exitGame').style.display='inline-block';$('mainShowroom').style.display='none';$('mainSettings').style.display='none';ov.classList.add('hide');return}card(0);
 }
 function pause(){
   if(st!=='play'||paused)return;
   paused=true;sv();sm.textContent='';$('t').textContent='وقفة';$('m').textContent='العربية مستمرة على سرعة بطيئة. اختار تكمل أو تخرج للقائمة.';$('go').textContent='▶️ كمّل';$('exitGame').style.display='inline-block';
   cbox.style.display='none';ob.style.display='none';ov.classList.remove('hide');
 }
-function exitToMenu(){document.body.classList.remove('playing','training','third-person');trainingMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.2';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
+function exitToMenu(){closeOnlineSession();document.body.classList.remove('playing','training','third-person','online');trainingMode=false;onlineMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.3';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
 function crash(msg){
   if(st!=='play')return;if(trainingMode){P.hp=100;P.fuel=100;return}
   st='over';paused=false;$('exitGame').style.display='none';shake=14;flash=1;UW=0;sv();
@@ -363,7 +381,7 @@ function update(dt){
   if(dist>=nextRoadSign){const places=['القاهرة','الإسكندرية','الجيزة','المعادي','مدينة نصر'];roadSigns.push({z:-155,side:Math.random()<.5?-1:1,place:places[Math.random()*places.length|0],km:Math.ceil((12000-dist)/1000)});nextRoadSign+=rnd(650,1550)}for(const q of roadSigns)q.z+=u*dt;roadSigns=roadSigns.filter(q=>{if(q.z>35){if(q.m)scene.remove(q.m);return false}return true});
   hornT=Math.max(0,hornT-dt);hornCd-=dt;sirT-=dt;sigT-=dt;msgT-=dt;if(sigT<=0)sig=0;
   if(keys.h&&hornCd<=0){hornCd=.5;hornT=.7;hornSound()}
-  if(!trainingMode&&chap<STORY.length&&dist>=STORY[chap].d&&(!STORY[chap].end||deliveryDone)){const i=chap++;if(STORY[i].end){wallet+=200;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv()}card(i);return}
+  if(!trainingMode&&!onlineMode&&chap<STORY.length&&dist>=STORY[chap].d&&(!STORY[chap].end||deliveryDone)){const i=chap++;if(STORY[i].end){wallet+=200;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv()}card(i);return}
 
   spawnD-=u*dt;if(spawnD<=0){spawn(-140);spawnD=rnd(16,34)*[1.7,1,.55][S.traffic??1]*(1-Math.min(.35,dist/8000))}
   coinD-=u*dt;if(coinD<=0){const ln=Math.random()*LN|0;for(let i=0;i<5;i++)C.push({x:lx(ln),z:-130-i*7});coinD=rnd(70,140)}
@@ -665,7 +683,7 @@ function draw(){
   for(const p of PM)p.position.z=((p.userData.b+scroll)%224)-190;
   for(const b of BLD)b.position.z=((b.userData.b+scroll)%224)-190;
   for(const l of LP)l.position.z=((l.userData.b+scroll)%225)-190;
-  sync();
+  sync();drawOnlinePlayer();
   const fp=S.cam===1;
   P.pit+=(clamp(P.acc,-10,6)*.012-P.pit)*.1;
   pm.position.set(P.x,0,0);pm.rotation.set(P.pit,-P.yaw-P.vl*.04,P.vl*.015+P.st*P.v*.0012);
@@ -687,6 +705,7 @@ function loop(t){
   if(on)update(dt);else if(st==='ready')scroll+=6*dt;
   if(!wDrag&&wAng){wAng-=wAng*Math.min(1,dt*7);if(Math.abs(wAng)<.01)wAng=0;wh.style.transform='rotate('+wAng+'rad)'}
   if(!paused)fx(dt);
+  if(onlineConn&&onlineConn.open&&on&&t-onlineLastSent>120){onlineLastSent=t;try{onlineConn.send({kind:'car',x:P.x,dist,speed:Math.round(P.v*3.6),car:sel,yaw:P.yaw})}catch(e){}}
   if(AC&&P){const bd=CARS[sel].vm/5,gr=Math.min(4,Math.floor(P.v/bd)),f=(P.v-gr*bd)/bd;eng.frequency.value=48+gr*10+f*(70+(keys.t?30:0));egain.gain.value=on&&!mute&&P.fuel>0?.03+(keys.t?.02:0):0}
   draw();requestAnimationFrame(loop);
 }
@@ -716,6 +735,59 @@ wh.addEventListener('pointerdown',e=>{wh.setPointerCapture(e.pointerId);const r=
 wh.addEventListener('pointermove',e=>{if(!wDrag)return;let a=Math.atan2(e.clientY-wDrag.cy,e.clientX-wDrag.cx)-wDrag.a0;a=Math.atan2(Math.sin(a),Math.cos(a));wAng=clamp(wDrag.w0+a,-2.2,2.2);wh.style.transform='rotate('+wAng+'rad)'});
 ['pointerup','pointercancel'].forEach(ev=>wh.addEventListener(ev,()=>{wDrag=null}));
 const radio=$('radioAudio'),quranStream='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';let quranHls=null,radioCity='cairo',localTracks=[],localTrackUrls=[],localTrackIndex=0,radioMode='stream';function setRadioCity(city){radioCity=city;$('detectedCity').textContent='إذاعة القرآن الكريم · '+(city==='giza'?'الجيزة':'القاهرة')+' (القاهرة الكبرى)';$('radioStatus').textContent='بث القاهرة الرسمي يخدم القاهرة والجيزة.'}function stopHls(){if(quranHls){quranHls.destroy();quranHls=null}}function clearRadioSource(){stopHls();radio.pause();radio.removeAttribute('src');radio.load()}function playRadio(){clearRadioSource();radioMode='stream';$('musicPlay').textContent='⏸ إيقاف البث';if(!radio.canPlayType('application/vnd.apple.mpegurl')){if(window.Hls&&Hls.isSupported()){quranHls=new Hls({enableWorker:true});quranHls.loadSource(quranStream);quranHls.attachMedia(radio);quranHls.on(Hls.Events.MANIFEST_PARSED,()=>radio.play().then(()=>{$('radioStatus').textContent='📡 بث مباشر · إذاعة القرآن الكريم من القاهرة'}).catch(()=>{}));quranHls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)$('radioStatus').textContent='تعذر الاتصال بالبث الآن. حاول مرة أخرى.'})}else{$('radioStatus').textContent='المتصفح لا يدعم تشغيل البث؛ جرّب اختيار أغنية من جهازك.';return}}else{radio.src=quranStream;radio.play().then(()=>{$('radioStatus').textContent='📡 بث مباشر · إذاعة القرآن الكريم من القاهرة'}).catch(()=>{$('radioStatus').textContent='تعذر بدء البث. اضغط تشغيل مرة أخرى.'})}}function playLocalTrack(index,autoplay=true){if(!localTracks.length){$('radioStatus').textContent='اختار ملفات أغاني من جهازك الأول.';return}localTrackIndex=(index+localTracks.length)%localTracks.length;clearRadioSource();radioMode='local';radio.src=localTrackUrls[localTrackIndex];$('trackSelect').value=String(localTrackIndex);$('musicPlay').textContent='▶️ تشغيل البث';if(autoplay)radio.play().then(()=>{$('localMusicPlay').textContent='⏸ إيقاف الأغنية';$('radioStatus').textContent='🎵 الآن: '+localTracks[localTrackIndex].name}).catch(()=>{$('radioStatus').textContent='اضغط تشغيل الأغاني لبدء الملف المحدد.'})}function toggleStream(){if(radioMode==='stream'&&!radio.paused){radio.pause();stopHls();$('musicPlay').textContent='▶️ تشغيل البث';$('radioStatus').textContent='تم إيقاف البث.'}else playRadio()}$('musicPlay').onclick=toggleStream;$('localMusicPlay').onclick=()=>{if(radioMode==='local'&&!radio.paused){radio.pause();$('localMusicPlay').textContent='▶️ تشغيل الأغاني'}else playLocalTrack(localTrackIndex,true)};$('musicFiles').onchange=e=>{localTracks=Array.from(e.target.files||[]);localTrackUrls.forEach(u=>URL.revokeObjectURL(u));localTrackUrls=localTracks.map(f=>URL.createObjectURL(f));const list=$('trackSelect');list.innerHTML='';localTracks.forEach((f,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=f.name;list.appendChild(o)});list.disabled=!localTracks.length;localTrackIndex=0;$('localMusicPlay').textContent='▶️ تشغيل الأغاني';if(localTracks.length){playLocalTrack(0,false);$('radioStatus').textContent='تمت إضافة '+localTracks.length+' أغنية من جهازك. اضغط تشغيل الأغاني.'}};$('trackSelect').onchange=()=>playLocalTrack(Number($('trackSelect').value)||0,false);$('musicNext').onclick=()=>playLocalTrack(localTrackIndex+1,true);$('musicPrev').onclick=()=>playLocalTrack(localTrackIndex-1,true);radio.onended=()=>{if(radioMode==='local'&&localTracks.length)playLocalTrack(localTrackIndex+1,true)};$('locateCity').onclick=()=>{if(!navigator.geolocation){$('radioStatus').textContent='تحديد الموقع غير متاح؛ اختر القاهرة أو الجيزة يدويًا.';return}navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lon=p.coords.longitude;setRadioCity(lat>=29.8&&lat<=30.25&&lon>=30.9&&lon<=31.45&&lat<30.02?'giza':'cairo');$('radioStatus').textContent='تم تحديد المنطقة على جهازك فقط؛ لم نرسل موقعك لخادم اللعبة.'},()=>{$('radioStatus').textContent='لم يُسمح بالموقع. اختر القاهرة أو الجيزة يدويًا.'},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};$('cairoCity').onclick=()=>setRadioCity('cairo');$('gizaCity').onclick=()=>setRadioCity('giza');$('radioBtn').onclick=()=>{if(st==='play'&&!paused)pause();$('radioPanel').classList.add('open')};$('radioClose').onclick=()=>$('radioPanel').classList.remove('open');$('negotiateBtn').onclick=()=>{if(driverPref!=='free'){$('negotiationMessage').textContent='السواق رفض الصلح المجاني. ادفع '+pendingNegCost+' 🪙 أو اختار الهروب.';return}$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;msg='🤝 السواق وافق على الصلح مجانًا';msgT=4};$('payDealBtn').onclick=()=>{if(wallet<pendingNegCost){$('negotiationMessage').textContent='معاك '+wallet+' 🪙 بس، والسواق طالب '+pendingNegCost+'. اختار الهروب أو جرّب الصلح المجاني.';return}wallet-=pendingNegCost;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv();$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;msg='🤝 اتفقت مع السواق · -'+pendingNegCost+' 🪙';msgT=4};$('fleeBtn').onclick=()=>{$('negotiationPanel').classList.remove('open');negotiationOpen=false;paused=false;escapeT=0;crime(1,'هربت بعد الخبطة · الشرطة بتطاردك');polT=0};$('exitGame').onclick=exitToMenu;$('go').addEventListener('click',()=>start(false));$('trainingBtn').onclick=()=>start(true);function refreshUpgrades(){const n={speed:'السرعة',brake:'الفرامل',launch:'الانطلاقة'};$('upgradeInfo').innerHTML=Object.keys(upgrades).map(k=>'<button data-up="'+k+'">ترقية '+n[k]+' · مستوى '+upgrades[k]+' · '+((upgrades[k]+1)*80)+' 🪙</button>').join('');$('upgradeInfo').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up,c=(upgrades[k]+1)*80;if(wallet<c){sm.textContent='تحتاج '+c+' عملة للترقية';return}wallet-=c;upgrades[k]++;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv();refreshUpgrades()})}refreshUpgrades();$('showUpgradeBtn').onclick=()=>{const box=$('upgradeInfo'),open=box.classList.toggle('open');$('showUpgradeBtn').setAttribute('aria-expanded',open);$('showUpgradeBtn').textContent=open?'✖ إخفاء الترقيات':'⚙️ ترقيات العربية'};$('settingsBtn').onclick=()=>{$('settingsPanel').classList.add('open');refreshUpgrades()};$('mainSettings').onclick=()=>{$('settingsPanel').classList.add('open');refreshUpgrades()};$('mainShowroom').onclick=()=>{$('showroomPanel').classList.add('open');cbox.style.display='grid'};$('showroomClose').onclick=()=>{$('showroomPanel').classList.remove('open');cbox.style.display='grid'};$('settingsClose').onclick=()=>$('settingsPanel').classList.remove('open');let themeChoice='dark';try{themeChoice=localStorage.getItem('carTheme')==='light'?'light':'dark'}catch(e){}document.documentElement.dataset.theme=themeChoice;const themeBtn=$('themeToggle');function paintTheme(){themeBtn.textContent='🌗 المظهر: '+(themeChoice==='dark'?'داكن':'فاتح');document.querySelector('meta[name=theme-color]').content=themeChoice==='dark'?'#081321':'#eef5fb'}paintTheme();themeBtn.onclick=()=>{themeChoice=themeChoice==='dark'?'light':'dark';document.documentElement.dataset.theme=themeChoice;try{localStorage.setItem('carTheme',themeChoice)}catch(e){}paintTheme()};$('rainToggle').onclick=()=>{rain=!rain;sv();$('rainToggle').textContent='🌧 المطر: '+(rain?'مفتوح':'مغلق')};$('rainToggle').textContent='🌧 المطر: '+(rain?'مفتوح':'مغلق');$('repairNow').onclick=()=>{const c=Math.ceil((100-P.hp)*1.2+(100-P.fuel)*.35);if(wallet>=c){wallet-=c;P.hp=100;P.fuel=100;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv()}else sm.textContent='تحتاج '+c+' عملة للإصلاح والتعبئة'};
+
+function onlineStatus(s){$('onlineStatus').textContent=s}
+function closeOnlineSession(){
+  if(onlineConn){try{onlineConn.close()}catch(e){}onlineConn=null}
+  if(onlinePeer){try{onlinePeer.destroy()}catch(e){}onlinePeer=null}
+  onlineRemote=null;onlineStarted=false;onlineRoom='';onlineRole='';
+  if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}
+  if(onlineRemoteTag){scene.remove(onlineRemoteTag);onlineRemoteTag=null}
+  onlineRemoteCar=-1;document.body.classList.remove('online');
+}
+function beginOnlinePlay(){
+  if(onlineStarted)return;onlineStarted=true;onlineMode=true;trainingMode=false;document.body.classList.add('online');
+  $('onlinePanel').classList.remove('open');start(false,true);msg='🌐 اتصال مباشر مع صاحبك شغال';msgT=4;
+}
+function watchOnlineConnection(conn){
+  if(onlineConn&&onlineConn!==conn){conn.close();return}
+  onlineConn=conn;
+  conn.on('open',()=>{onlineStatus('اتصل صاحبك! جاري بدء الجولة…');beginOnlinePlay()});
+  conn.on('data',d=>{if(d&&d.kind==='car'&&Number.isFinite(d.x)&&Number.isFinite(d.dist)){onlineRemote={x:clamp(d.x,-RH,RH),dist:d.dist,car:clamp(d.car|0,0,CARS.length-1),yaw:Number(d.yaw)||0,speed:Number(d.speed)||0}}});
+  conn.on('close',()=>{onlineConn=null;onlineRemote=null;if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}if(st==='play'){msg='📡 صاحبك خرج من الغرفة';msgT=4}});
+  conn.on('error',()=>onlineStatus('حصلت مشكلة في الاتصال. جرّب كود غرفة جديد.'));
+}
+function openOnline(){
+  $('onlinePanel').classList.add('open');$('roomCodeBox').hidden=true;$('joinRoomBox').hidden=false;onlineStatus('أنشئ غرفة أو أدخل كود صاحبك.');
+}
+function createOnlineRoom(){
+  closeOnlineSession();if(!window.Peer){onlineStatus('مكتبة الاتصال لم تحمل. حدّث الصفحة وحاول ثانية.');return}
+  onlineStatus('جاري تجهيز الغرفة…');let tries=0;
+  const reserve=()=>{tries++;const code=String(100000+Math.floor(Math.random()*900000));let p;
+    try{p=new Peer(code)}catch(e){onlineStatus('تعذر تجهيز الغرفة. تحقق من الإنترنت.');return}
+    onlinePeer=p;onlineRole='host';
+    p.on('open',id=>{onlineRoom=id;$('roomCode').textContent=id;$('roomCodeBox').hidden=false;onlineStatus('الغرفة جاهزة. ابعت الكود لصاحبك واستنى دخوله.')});
+    p.on('connection',conn=>{if(onlineConn){conn.close();return}watchOnlineConnection(conn)});
+    p.on('error',err=>{if(err&&err.type==='unavailable-id'&&tries<5){try{p.destroy()}catch(e){}reserve();return}onlineStatus('تعذر فتح الغرفة؛ جرّب إنشاء غرفة تاني.');});
+  };reserve();
+}
+function joinOnlineRoom(){
+  const code=$('joinRoomInput').value.trim();if(!/^\d{6}$/.test(code)){onlineStatus('اكتب كود الغرفة المكوّن من ٦ أرقام.');return}
+  closeOnlineSession();if(!window.Peer){onlineStatus('مكتبة الاتصال لم تحمل. حدّث الصفحة وحاول ثانية.');return}
+  onlineStatus('جاري الاتصال بالغرفة…');let p;
+  try{p=new Peer()}catch(e){onlineStatus('تعذر بدء الاتصال. تحقق من الإنترنت.');return}
+  onlinePeer=p;onlineRole='guest';p.on('open',()=>{const c=p.connect(code,{reliable:true});watchOnlineConnection(c)});
+  p.on('error',err=>{if(onlineStatus)onlineStatus(err&&err.type==='peer-unavailable'?'مش لاقي غرفة بالكود ده؛ خليه يعمل الغرفة الأول.':'تعذر الاتصال. تحقق من الكود والإنترنت.')});
+}
+$('onlineBtn').onclick=openOnline;$('createRoomBtn').onclick=createOnlineRoom;$('joinRoomBtn').onclick=joinOnlineRoom;$('onlineClose').onclick=()=>{$('onlinePanel').classList.remove('open');closeOnlineSession()};
+$('copyRoomBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('roomCode').textContent);onlineStatus('اتنسخ الكود. ابعته لصاحبك.')}catch(e){onlineStatus('اكتب الكود الظاهر وابعته لصاحبك.')}};
+function drawOnlinePlayer(){
+  if(!onlineMode||!onlineRemote){if(onlineRemoteMesh){scene.remove(onlineRemoteMesh);onlineRemoteMesh=null}if(onlineRemoteTag){scene.remove(onlineRemoteTag);onlineRemoteTag=null}return}
+  if(onlineRemoteCar!==onlineRemote.car){if(onlineRemoteMesh)scene.remove(onlineRemoteMesh);onlineRemoteMesh=mkCar(CARS[onlineRemote.car].k,CARS[onlineRemote.car].c);onlineRemoteMesh.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(onlineRemoteMesh);onlineRemoteCar=onlineRemote.car}
+  if(!onlineRemoteTag){const map=tex(256,80,(c,w,h)=>{c.fillStyle='#07384be8';c.beginPath();c.roundRect(4,4,w-8,h-8,20);c.fill();c.fillStyle='#fff';c.font='bold 34px Cairo,Arial';c.textAlign='center';c.fillText('صاحبك',w/2,53)},1,1);onlineRemoteTag=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthTest:false}));onlineRemoteTag.scale.set(3.2,1,1);scene.add(onlineRemoteTag)}
+  const z=clamp(onlineRemote.dist-dist,-110,75);onlineRemoteMesh.position.set(onlineRemote.x,0,z);onlineRemoteMesh.rotation.y=-onlineRemote.yaw;onlineRemoteTag.position.set(onlineRemote.x,3.2,z);
+}
+
 $('pz').addEventListener('click',()=>{paused?start():pause()});
 $('mu').addEventListener('click',()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊'});
 $('cm').addEventListener('click',togCam);$('tn').addEventListener('click',togTod);
