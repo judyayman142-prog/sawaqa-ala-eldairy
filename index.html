@@ -292,7 +292,7 @@ const STORY=[
 {d:6000,t:'مكالمة 📞',m:'أبوك بيتصل: «الدكتور بيقول الدوا لازم يوصل قبل الفجر. إنت فين يا ابني؟» كمّل وماتقفش.'},
 {d:9000,t:'نص الطريق ⛽',m:'الطريق طويل والبنزين بيخلص. دوّر على جراكن البنزين على الطريق وخلّي بالك من الزحمة.'},
 {d:12000,t:'وصلت! 🏥',m:'وصلت مستشفى إسكندرية والدوا وصل في ميعاده. جدك هيبقى كويس بإذن الله 🙏 خدت ٢٠٠ عملة مكافأة، وتقدر تكمّل لعب حر.',end:1}];
-function card(i){const c=STORY[i];$('exitGame').style.display='none';$('mainShowroom').style.display='none';$('mainSettings').style.display='none';paused=true;$('t').textContent=c.t;$('m').textContent=c.m;$('go').textContent='كمّل';cbox.style.display='none';ob.style.display='none';sm.textContent='';ov.classList.remove('hide')}
+function card(i){const c=STORY[i];$('trainingBtn').style.display='none';$('onlineBtn').style.display='none';$('exitGame').style.display='none';$('mainShowroom').style.display='none';$('mainSettings').style.display='none';paused=true;$('t').textContent=c.t;$('m').textContent=c.m;$('go').textContent='كمّل';cbox.style.display='none';ob.style.display='none';sm.textContent='';ov.classList.remove('hide')}
 function mark(){[...cbox.children].forEach((b,i)=>{const o=owned.includes(i);b.classList.toggle('sel',i===sel);b.classList.toggle('lock',!o);b.lastChild.textContent=o?CARS[i].d:'🪙 '+CARS[i].p});$('selectedCarName').textContent=CARS[sel].n}
 CARS.forEach((c,i)=>{const b=document.createElement('button');b.className='cb';b.innerHTML='<i style="background:'+c.c+'"></i>'+c.n+'<small></small>';b.onclick=()=>{
   if(owned.includes(i)){sel=i;sv();mark();sm.textContent='';return}
@@ -316,7 +316,7 @@ function pause(){
   paused=true;sv();sm.textContent='';$('t').textContent='وقفة';$('m').textContent='العربية مستمرة على سرعة بطيئة. اختار تكمل أو تخرج للقائمة.';$('go').textContent='▶️ كمّل';$('exitGame').style.display='inline-block';
   cbox.style.display='none';ob.style.display='none';ov.classList.remove('hide');
 }
-function exitToMenu(){closeOnlineSession();document.body.classList.remove('playing','training','third-person','online');trainingMode=false;onlineMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.3';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
+function exitToMenu(){closeOnlineSession();document.body.classList.remove('playing','training','third-person','online');trainingMode=false;onlineMode=false;st='ready';paused=false;negotiationOpen=false;stars=0;escapeT=0;$('negotiationPanel').classList.remove('open');$('radioPanel').classList.remove('open');$('settingsPanel').classList.remove('open');$('showroomPanel').classList.remove('open');$('settingsBtn').style.display='none';document.querySelector('.pad').style.display='none';$('mainShowroom').style.display='';$('mainSettings').style.display='';$('t').textContent='سواقة علي الدائري 3D | v7.3';$('m').textContent='لعبة قيادة سيارات ثلاثية الأبعاد بالعربية. اختار عربيتك واضغط «العب الآن».';$('go').textContent='🎮 العب الآن';$('exitGame').style.display='none';$('trainingBtn').style.display='';$('onlineBtn').style.display='';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربيات وطوّر عربيتك بالعملات 🪙';ov.classList.remove('hide')}
 function crash(msg){
   if(st!=='play')return;if(trainingMode){P.hp=100;P.fuel=100;return}
   st='over';paused=false;$('exitGame').style.display='none';shake=14;flash=1;UW=0;sv();
@@ -324,7 +324,7 @@ function crash(msg){
   if(rec){best=sc;bsE.textContent=best;try{localStorage.setItem('carBest',best)}catch(e){}}
   beep(90,.6,'sawtooth',.2);beep(55,.8,'square',.15);
   try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
-  $('t').textContent=msg;$('mainShowroom').style.display='inline-block';$('mainSettings').style.display='inline-block';
+  $('t').textContent=msg;$('mainShowroom').style.display='inline-block';$('mainSettings').style.display='inline-block';$('trainingBtn').style.display='';$('onlineBtn').style.display='';
   $('m').textContent='النتيجة '+sc+' · المسافة '+Math.floor(dist)+' م · العملات '+coinsGot+(rec?' — رقم قياسي جديد!':'');
   $('go').textContent='العب تاني';cbox.style.display='grid';ob.style.display='';sm.textContent='اشتري عربية أحسن بالعملات 🪙';
   setTimeout(()=>ov.classList.remove('hide'),800);
