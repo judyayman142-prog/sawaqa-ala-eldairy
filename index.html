@@ -188,6 +188,10 @@ body.online #trainingTag::after{content:""}
 #negotiationPanel>div button,#radioPanel button,#localMusicControls button{min-height:42px;border-radius:13px;box-shadow:0 4px 12px #0004,inset 0 1px #ffffff20}
 #settingsBtn{border:1px solid #8ab6d566;box-shadow:0 4px 14px #0006;backdrop-filter:blur(8px)}
 .hud>div{border-radius:14px;backdrop-filter:blur(8px)}
+
+:root[data-theme="light"] #selectedCarUpgrade{background:linear-gradient(145deg,#fff,#eaf2f8);color:#15283a;border-color:#bdd4e5;box-shadow:0 6px 18px #496b8422}
+:root[data-theme="light"] #selectedCarUpgrade>span{color:#536d82}
+:root[data-theme="light"] #showUpgradeBtn{background:linear-gradient(135deg,#fff,#e2f0f8);color:#173850;border-color:#adc8dc}
 </style>
 </head>
 <body>
@@ -602,6 +606,7 @@ function mkCar(k,c,pl){
   roundedPart(g,Wd*o.rw,.09,cl*.85,0,cy0+o.ch+.03,cz,k==='taxi'?'#f4f1ea':c,.085);
   roundedPart(g,Wd*.92,o.ch,cl,0,cy0+o.ch/2,cz,'#243b4b',.08);
   for(const s of[-1,1]){const w=roundedPart(g,Wd*.88,o.ch*1.1,.07,0,cy0+o.ch/2,cz+s*cl/2,'#496579',.04);w.rotation.x=-s*o.a;roundedPart(g,.05,o.ch*.6,cl*.7,s*Wd*.46,cy0+o.ch*.5,cz,'#1a2c39',.025);part(g,.07,.07,.17,s*Wd*.53,1.02,cz+s*cl*.12,'#d7e2e8');}
+  roundedPart(g,Wd*.86,.11,L*.29,0,.92,-L*.31,c,.055);roundedPart(g,Wd*.76,.085,L*.22,0,.91,L*.34,c,.045);roundedPart(g,Wd*.54,.025,cl*.38,0,cy0+o.ch+.09,cz,'#1b2b36',.035);
   lights(.7);
   if(k==='taxi'){part(g,.5,.2,.3,0,cy0+o.ch+.2,cz,'#ffcc00','#aa8800');part(g,Wd*.9,.03,L*.26,0,.95,-L*.36,'#f4f1ea');part(g,Wd*.9,.03,L*.2,0,.95,L*.4,'#f4f1ea')}
   if(k==='police'){part(g,Wd+.02,.14,L*.6,0,.7,0,'#1f5fbf');const r1=new THREE.Mesh(bx(.35,.12,.25),mat('#ff2a1a','#ff2a1a')),r2=new THREE.Mesh(bx(.35,.12,.25),mat('#2a5aff','#2a5aff'));r1.position.set(-.25,cy0+o.ch+.14,cz);r2.position.set(.25,cy0+o.ch+.14,cz);g.add(r1,r2);g.userData.sir=[r1,r2]}else addPlate(g,k==='taxi'?OR:BL,L,.62,pl);
