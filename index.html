@@ -252,7 +252,7 @@ let st='ready',paused=false,trainingMode=false,onlineMode=false,sel=0,P,E=[],C=[
 let onlinePeer=null,onlineConn=null,onlineRole='',onlineRoom='',onlineRemote=null,onlineRemoteMesh=null,onlineRemoteTag=null,onlineRemoteCar=-1,onlineLastSent=0,onlineStarted=false;
 let stars=0,starT=0,CW=[],CP=[],nextCw=1050,nextCp=1850,chap=0,sig=0,sigT=0,haz=0,HL=0,hornT=0,hornCd=0,bustT=0,msg='',msgT=0,polT=0,sirT=0,sirPh=0,flow=16,holdT=0,lastPh=false,IND=[],BRK=[],HLG=[];
 const keys={l:0,r:0,t:0,b:0,h:0},S={ctl:0,gas:0,tod:2,cam:0,traffic:1};
-try{best=+localStorage.getItem('carBest')||0;wallet=+localStorage.getItem('carCoins')||0;if(localStorage.getItem('carCoinsRecovery72')!=='1'){wallet=Math.max(wallet,601);localStorage.setItem('carCoinsRecovery72','1');localStorage.setItem('carCoins',wallet)}sel=+localStorage.getItem('car3Sel')||0;owned=JSON.parse(localStorage.getItem('car3Own')||'[0]');Object.assign(S,JSON.parse(localStorage.getItem('car3Set')||'{}'));rain=localStorage.getItem('carRain')==='1';upgrades=Object.assign(upgrades,JSON.parse(localStorage.getItem('carUpgrades')||'{}'))}catch(e){}
+try{best=+localStorage.getItem('carBest')||0;wallet=+localStorage.getItem('carCoins')||0;sel=+localStorage.getItem('car3Sel')||0;owned=JSON.parse(localStorage.getItem('car3Own')||'[0]');Object.assign(S,JSON.parse(localStorage.getItem('car3Set')||'{}'));rain=localStorage.getItem('carRain')==='1';upgrades=Object.assign(upgrades,JSON.parse(localStorage.getItem('carUpgrades')||'{}'))}catch(e){}
 if(!Array.isArray(owned))owned=[0];
 if(!owned.includes(sel))sel=0;
 const sv=()=>{try{localStorage.setItem('carRain',rain?'1':'0');localStorage.setItem('carUpgrades',JSON.stringify(upgrades));localStorage.setItem('carCoins',wallet);localStorage.setItem('car3Own',JSON.stringify(owned));localStorage.setItem('car3Sel',sel);localStorage.setItem('car3Set',JSON.stringify(S))}catch(e){}};
@@ -462,7 +462,7 @@ function update(dt){
     if(!c.done&&c.z>-P.l/2){c.done=1;if(P.v>40/3.6)crime(2,'قطعت الكمين!');else{bonus+=30;tx(P.x,-5,'عدّيت الكمين ✔ +30')}}
     if(Math.abs(c.z)<2.4)for(const ln of c.bl)if(Math.abs(P.x-lx(ln))<LWm/2+P.w/2-.2&&!c.hit[ln]){c.hit[ln]=1;if(trainingMode){P.v*=.96;msg='🎯 ارتداد تدريبي آمن';msgT=1}else{dmg(5+P.v*.5);P.v*=.5;boom(P.x,0,10);crime(1,'خبطت حاجز الكمين')}}
   }
-  for(const c of C){c.z+=u*dt;if(Math.abs(c.x-P.x)<1.4&&Math.abs(c.z)<P.l/2+.6){c.hit=1;if(!trainingMode){coinsGot++;wallet++;cn.textContent=wallet;$('showroomWallet').textContent=wallet;if(wallet%5===0)sv()}spark(c.x,c.z,6,'#f2b705');beep(1200,.07,'sine',.1)}}
+  for(const c of C){c.z+=u*dt;if(Math.abs(c.x-P.x)<1.4&&Math.abs(c.z)<P.l/2+.6){c.hit=1;if(!trainingMode){coinsGot++;wallet++;cn.textContent=wallet;$('showroomWallet').textContent=wallet;sv()}spark(c.x,c.z,6,'#f2b705');beep(1200,.07,'sine',.1)}}
   for(const f of U){f.z+=u*dt;if(Math.abs(f.x-P.x)<1.5&&Math.abs(f.z)<P.l/2+.8){f.hit=1;P.fuel=Math.min(100,P.fuel+30);tx(P.x,-5,'⛽ +30');beep(500,.2,'sine',.12)}}
   E=cull(E,e=>(e.pol?e.z<90:e.z<22)&&!(e.leave&&e.z<-190));C=cull(C,c=>!c.hit&&c.z<22);U=cull(U,f=>!f.hit&&f.z<22);
   CP=cull(CP,c=>c.z<30);CW=CW.filter(w=>{const k=w.z<25;if(!k)rmAll([w]);return k});
